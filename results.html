@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>成果 | 行者无疆实践团</title>
+<style>
+:root{--b:#0d0d0f;--b2:#1a1a1e;--w:#f8f6f2;--w2:#f0ece6;--a:#c4492c;--a2:#a83a20;--ag:#3d7a5a;--t:#1a1a1c;--tl:#e8e4de;--g:#d5d0ca;--g2:#8a8580;--sh:0 8px 32px rgba(0,0,0,0.08);--sh2:0 16px 48px rgba(0,0,0,0.14);--r:16px;--rs:8px;--tr:0.5s cubic-bezier(0.22,1,0.36,1);--fs:'Inter','PingFang SC','Microsoft YaHei',sans-serif;--fs2:'STKaiti','KaiTi','Noto Serif SC',serif;--nh:72px;--mw:1200px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nh)}
+body{font-family:var(--fs);color:var(--t);background:var(--w);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}button{cursor:pointer;touch-action:manipulation;font-family:var(--fs)}img{max-width:100%;display:block;height:auto}ul{list-style:none}::selection{background:var(--a);color:#fff}
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:1000;transition:all 0.6s}
+.navbar::before{content:'';position:absolute;inset:0;background:rgba(13,13,15,0.85);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,0.06);opacity:0;transition:opacity 0.6s}
+.navbar.scrolled::before{opacity:1}
+.navbar .in{position:relative;z-index:1;max-width:var(--mw);margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nl{display:flex;align-items:center;gap:12px;color:var(--tl);font-family:var(--fs2);font-size:20px;letter-spacing:3px}
+.nl .ic{width:34px;height:34px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--a)}
+.nlk{display:flex;gap:2px}
+.nlk a{color:rgba(255,255,255,0.55);padding:8px 20px;border-radius:var(--rs);font-size:14px;letter-spacing:0.5px;transition:all 0.3s;position:relative}
+.nlk a::after{content:'';position:absolute;bottom:4px;left:20px;right:20px;height:1.5px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform 0.4s}
+.nlk a:hover{color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.05)}
+.nlk a:hover::after{transform:scaleX(1);transform-origin:left}
+.nlk a.active{color:#fff}.nlk a.active::after{transform:scaleX(1)}
+.hm{display:none;flex-direction:column;gap:5px;padding:12px;margin:-8px;background:none;border:none;z-index:10}
+.hm span{display:block;width:22px;height:1.5px;background:var(--tl);border-radius:2px;transition:all 0.4s}
+.hm.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hm.active span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hm.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.ph{padding:calc(var(--nh) + 60px) 0 48px;background:linear-gradient(135deg,var(--b),var(--b2));text-align:center;position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none}
+.ph .bc{color:var(--g2);font-size:13px;margin-bottom:14px;letter-spacing:1px;position:relative;z-index:1}
+.ph .bc a{color:var(--g2)}.ph .bc a:hover{color:var(--a)}.ph .bc span{color:#fff}
+.ph h1{font-family:var(--fs2);font-size:clamp(30px,3.8vw,42px);color:#fff;letter-spacing:5px;font-weight:400;position:relative;z-index:1}
+.ph .sub{color:rgba(255,255,255,0.4);font-size:13px;letter-spacing:3px;margin-top:10px;position:relative;z-index:1}
+.ct{max-width:var(--mw);margin:0 auto;padding:0 32px}
+.sp{padding:80px 0}
+.st{text-align:center;margin-bottom:48px}
+.st .tag{display:inline-block;font-size:11px;letter-spacing:4px;color:var(--a);text-transform:uppercase;margin-bottom:10px;font-weight:500}
+.st h2{font-family:var(--fs2);font-size:clamp(26px,3.2vw,36px);color:var(--b);letter-spacing:4px;font-weight:400}
+.st h2::after{content:'';display:block;width:36px;height:1.5px;background:var(--a);margin:14px auto 0}
+.st p{color:var(--g2);margin-top:10px;font-size:14px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.f{opacity:0;transform:translateY(30px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.f.s{opacity:1;transform:translateY(0)}
+.f-d1{transition-delay:0.1s}.f-d2{transition-delay:0.2s}.f-d3{transition-delay:0.3s}.f-d4{transition-delay:0.4s}
+.tbs{display:flex;justify-content:center;gap:6px;margin-bottom:36px;flex-wrap:wrap}
+.tbs button{padding:10px 26px;border:1px solid var(--g);background:#fff;border-radius:24px;font-size:13px;color:var(--g2);cursor:pointer;transition:all 0.3s;font-family:var(--fs);letter-spacing:0.5px}
+.tbs button:hover{border-color:var(--a);color:var(--a)}
+.tbs button.active{background:var(--a);color:#fff;border-color:var(--a)}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gi{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--g);cursor:pointer}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s}
+.gi:hover img{transform:scale(1.06)}
+.gi .ov{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(13,13,15,0.75));opacity:0;transition:opacity 0.4s;display:flex;align-items:flex-end;padding:16px}
+.gi:hover .ov{opacity:1}
+.gi .ov span{color:#fff;font-size:13px;letter-spacing:0.5px}
+.ve{grid-column:span 3;border-radius:var(--r);overflow:hidden;width:100%}
+.ve iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
+.si{text-align:center;padding:20px 10px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);transition:all 0.5s}
+.si:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.si .num{font-family:var(--fs2);font-size:30px;color:var(--a);letter-spacing:2px}
+.si .num span{font-size:16px}
+.si .lb{font-size:11px;color:var(--g2);letter-spacing:1px;margin-top:4px}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rc{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh);transition:all 0.5s;cursor:pointer}
+.rc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.rc .ri{height:160px;background-size:cover;background-position:center;position:relative}
+.rc .ri .rd{position:absolute;bottom:10px;left:14px;background:rgba(13,13,15,0.75);color:#fff;padding:3px 12px;border-radius:12px;font-size:11px;letter-spacing:1px;backdrop-filter:blur(4px)}
+.rc .rb{padding:20px 22px 24px}
+.rc .rb h4{font-family:var(--fs2);font-size:16px;color:var(--b);letter-spacing:1px;margin-bottom:4px;line-height:1.5}
+.rc .rb .rl2{font-size:12px;color:var(--a);margin-bottom:6px;letter-spacing:0.5px}
+.rc .rb p{color:var(--g2);font-size:13px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r-modal{position:fixed;inset:0;z-index:2000;background:rgba(13,13,15,0.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:40px}
+.r-modal.open{display:flex}
+.r-modal .rm-c{background:#fff;border-radius:var(--r);max-width:720px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,0.25);position:relative;-webkit-overflow-scrolling:touch}
+.r-modal .rm-h{padding:28px 32px 16px;border-bottom:1px solid var(--w2);display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
+.r-modal .rm-h h2{font-family:var(--fs2);font-size:20px;color:var(--b);letter-spacing:2px;margin:0}
+.r-modal .rm-h .rm-d{font-size:12px;color:var(--g2);margin-top:4px}
+.r-modal .rm-h .rm-x{width:32px;height:32px;border-radius:50%;border:none;background:var(--w2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#666;flex-shrink:0;transition:all 0.2s}
+.r-modal .rm-h .rm-x:hover{background:var(--a);color:#fff}
+.r-modal .rm-b{padding:24px 32px 36px}
+.r-modal .rm-b h3{font-family:var(--fs2);font-size:17px;color:var(--b);letter-spacing:1px;margin:20px 0 8px}
+.r-modal .rm-b h3:first-child{margin-top:0}
+.r-modal .rm-b p{color:var(--g2);font-size:14px;line-height:1.9;margin-bottom:10px}
+.r-modal .rm-b .rm-ft{padding-top:16px;border-top:1px solid var(--w2);margin-top:20px;font-size:12px;color:var(--g2);display:flex;justify-content:space-between;align-items:center}
+.r-modal .rm-b .rm-ft .rm-cl{background:var(--a);color:#fff;border:none;padding:8px 22px;border-radius:6px;font-size:13px;cursor:pointer;transition:all 0.2s}
+.r-modal .rm-b .rm-ft .rm-cl:hover{background:var(--a2)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ac{background:#fff;border-radius:var(--r);padding:28px 24px;text-align:center;box-shadow:var(--sh);transition:all 0.5s;cursor:pointer}
+.ac:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.ac .ai{font-size:32px;margin-bottom:10px}
+.ac h4{font-family:var(--fs2);font-size:15px;color:var(--b);letter-spacing:1px;margin-bottom:4px}
+.ac .af{font-size:11px;color:var(--a);letter-spacing:1px;margin-bottom:6px}
+.ac p{color:var(--g2);font-size:13px;line-height:1.7}
+.ml{max-width:640px;margin:32px auto 0}
+.mi{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--g);align-items:flex-start}
+.mi:last-child{border:none}
+.mi .mi2{width:32px;height:32px;border-radius:50%;background:var(--ag);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;margin-top:2px}
+.mi .mb h4{font-family:var(--fs2);font-size:15px;color:var(--b);letter-spacing:0.5px;margin-bottom:4px}
+.mi .mb p{color:var(--g2);font-size:13px;line-height:1.7;margin-bottom:2px}
+.mi .mb .ms{font-size:11px;color:var(--g2)}
+.mi .mimg{width:80px;height:60px;border-radius:var(--rs);background-size:cover;background-position:center;flex-shrink:0;margin-left:auto;align-self:center}
+/* 奖状弹窗 */
+.aw-modal{position:fixed;inset:0;z-index:2000;background:rgba(13,13,15,0.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:40px}
+.aw-modal.open{display:flex}
+.aw-modal .aw-c{max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative;border-radius:var(--r);background:#fff;box-shadow:0 24px 80px rgba(0,0,0,0.25)}
+.aw-modal .aw-h{padding:20px 28px 12px;border-bottom:1px solid var(--w2);display:flex;align-items:flex-start;justify-content:space-between}
+.aw-modal .aw-h h3{font-family:var(--fs2);font-size:18px;color:var(--b);letter-spacing:1px;margin:0}
+.aw-modal .aw-h .aw-d{font-size:12px;color:var(--g2);margin-top:4px}
+.aw-modal .aw-h .aw-x{width:32px;height:32px;border-radius:50%;border:none;background:var(--w2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#666;flex-shrink:0;transition:all 0.2s}
+.aw-modal .aw-h .aw-x:hover{background:var(--a);color:#fff}
+.aw-modal .aw-b{padding:20px 28px 28px}
+.aw-modal .aw-b img{width:100%;height:auto;display:block;border-radius:var(--rs);box-shadow:var(--sh)}
+
+/* 最新动态 */
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nc{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:all 0.5s;cursor:pointer}
+.nc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.nc .ni{height:180px;background-size:cover;background-position:center;position:relative}
+.nc .ni::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(13,13,15,0.15))}
+.nc .nb{padding:22px 24px 26px}
+.nc .nb .nd{font-size:12px;color:var(--a);letter-spacing:1px;margin-bottom:6px;font-weight:500}
+.nc .nb h4{font-family:var(--fs2);font-size:16px;color:var(--b);letter-spacing:1px;margin-bottom:6px;line-height:1.5}
+.nc .nb p{font-size:13px;color:var(--g2);line-height:1.7}
+
+footer{background:var(--b);color:var(--g2);padding:56px 0 28px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.fb .fi{width:36px;height:36px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--a);margin-bottom:10px}
+.fb h3{font-family:var(--fs2);font-size:17px;letter-spacing:2px;margin-bottom:8px;color:#fff;font-weight:400}
+.fb p{font-size:13px;color:var(--g2);line-height:1.8;max-width:340px}
+.fc h4{font-size:13px;letter-spacing:2px;margin-bottom:12px;color:#fff;font-weight:500}
+.fc a{display:block;font-size:13px;color:var(--g2);padding:3px 0;transition:color 0.3s}
+.fc a:hover{color:var(--a)}
+.ft{border-top:1px solid rgba(255,255,255,0.04);padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.25)}
+.ft a{color:rgba(255,255,255,0.25)}.ft a:hover{color:var(--a)}
+#bt{position:fixed;bottom:28px;right:28px;width:40px;height:40px;background:var(--b2);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:99;opacity:0;visibility:hidden;transition:all 0.4s;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+#bt.s{opacity:1;visibility:visible}
+#bt:hover{background:var(--a);transform:translateY(-3px);box-shadow:0 6px 20px rgba(196,73,44,0.3)}
+@media(max-width:1024px){
+  .gg{grid-template-columns:repeat(2,1fr)}.ve{grid-column:span 2}.sg{grid-template-columns:repeat(3,1fr)}.ag{grid-template-columns:repeat(2,1fr)}.ng{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .navbar .in{padding:0 20px}
+  .nlk{position:fixed;top:var(--nh);left:0;right:0;background:rgba(13,13,15,0.98);flex-direction:column;padding:12px 20px;gap:0;transform:translateY(-120%);transition:transform 0.5s;backdrop-filter:blur(20px);z-index:999;display:flex;border-bottom:1px solid rgba(255,255,255,0.04)}
+  .nlk.open{transform:translateY(0)}.nlk a{padding:14px 16px;border-radius:0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:15px}
+  .nlk a::after{display:none}.hm{display:flex}
+  .sp{padding:56px 0}.ph{padding:calc(var(--nh) + 40px) 0 36px}.ph h1{letter-spacing:4px}.ct{padding:0 20px}
+  .gg{grid-template-columns:1fr}.ve{grid-column:span 1}.sg{grid-template-columns:repeat(2,1fr);gap:12px}.si .num{font-size:24px}
+  .ag{grid-template-columns:1fr;gap:16px}.mi{flex-direction:column;gap:10px;padding:14px 0}
+  .fg{grid-template-columns:1fr;gap:24px}.ft{flex-direction:column;gap:6px;text-align:center}
+  #bt{bottom:20px;right:20px;width:36px;height:36px;font-size:13px}
+}
+@media(max-width:480px){
+  .sg{grid-template-columns:repeat(2,1fr);gap:8px}.si{padding:14px 6px}.si .num{font-size:20px}.ct{padding:0 16px}
+}
+</style>
+</head><body>
+
+<nav class="navbar" id="nb"><div class="in">
+<a href="index.html" class="nl"><span class="ic">行</span>行者无疆</a>
+<div class="nlk" id="nl">
+<a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a><a href="heritage.html">非遗</a>
+<a href="results.html" class="active">成果</a><a href="contact.html">联系</a>
+</div>
+<button class="hm" id="hm" aria-label="菜单"><span></span><span></span><span></span></button>
+</div></nav>
+
+<div class="ph"><div class="bc"><a href="index.html">首页</a> / <span>成果</span></div><h1>成果展示</h1><p class="sub">ACHIEVEMENTS</p></div>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Portfolio</span><h2>实践成果</h2><p>用镜头记录非遗之美，用文字书写调研之实，用创意传承文化之魂</p></div>
+<div class="tbs f"><button class="active" data-t="photos">照片</button><button data-t="reports">报告</button><button data-t="works">文创</button><button data-t="video">视频</button></div>
+<div class="gg f" id="gp" style="display:none">
+<div class="gi"><img src="images/h1_600x450.jpg" alt=""><div class="ov"><span>徽墨制作调研</span></div></div>
+<div class="gi"><img src="images/h2_600x450.jpg" alt=""><div class="ov"><span>陶瓷技艺体验</span></div></div>
+<div class="gi"><img src="images/h3_600x450.jpg" alt=""><div class="ov"><span>蓝印花布技艺</span></div></div>
+<div class="gi"><img src="images/h4_600x450.jpg" alt=""><div class="ov"><span>宣纸制作体验</span></div></div>
+<div class="gi"><img src="images/h5_600x450.jpg" alt=""><div class="ov"><span>古村落调研</span></div></div>
+<div class="gi"><img src="images/h6_600x450.jpg" alt=""><div class="ov"><span>团队合影</span></div></div>
+<div class="ve"><iframe src="https://player.bilibili.com/player.html?bvid=BV1xyAoz8E29&autoplay=0&high_quality=1" allowfullscreen="true" loading="lazy"></iframe></div>
+</div>
+<div class="rg f" id="gr" style="display:none"></div>
+<div class="gg f" id="gw" style="display:none" data-api="1">
+<div class="gi" style="background:linear-gradient(135deg,var(--ag),#5a9a7a);display:flex;align-items:center;justify-content:center;color:#fff;aspect-ratio:4/3"><div style="text-align:center"><div style="font-size:30px;margin-bottom:8px">&#9998;</div><span style="font-size:14px;letter-spacing:1px">非遗明信片</span><br><span style="font-size:11px;opacity:0.6">设计制作中</span></div></div>
+<div class="gi" style="background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;aspect-ratio:4/3"><div style="text-align:center"><div style="font-size:30px;margin-bottom:8px">&#127912;</div><span style="font-size:14px;letter-spacing:1px">文创帆布包</span><br><span style="font-size:11px;opacity:0.6">设计制作中</span></div></div>
+<div class="gi" style="background:linear-gradient(135deg,var(--b2),var(--b));display:flex;align-items:center;justify-content:center;color:#fff;aspect-ratio:4/3"><div style="text-align:center"><div style="font-size:30px;margin-bottom:8px">&#128214;</div><span style="font-size:14px;letter-spacing:1px">调研手记</span><br><span style="font-size:11px;opacity:0.6">编辑排版中</span></div></div>
+</div>
+<div class="gg f" id="gv" style="display:none"><div class="ve"><iframe src="https://player.bilibili.com/player.html?bvid=BV1xyAoz8E29&autoplay=0&high_quality=1" allowfullscreen="true" loading="lazy"></iframe></div></div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Data</span><h2>成果数据</h2><p>每一步努力都凝聚成看得见的成果</p></div>
+<div class="sg" id="sg">
+<div class="si f f-d1"><div class="num">10<span>+</span></div><div class="lb">调研报告</div></div>
+<div class="si f f-d2"><div class="num">2000<span>+</span></div><div class="lb">影像资料</div></div>
+<div class="si f f-d3"><div class="num">15<span>+</span></div><div class="lb">文创产品</div></div>
+<div class="si f f-d4"><div class="num">6</div><div class="lb">场成果展览</div></div>
+<div class="si f f-d4"><div class="num">20<span>+</span></div><div class="lb">媒体报道</div></div>
+<div class="si f f-d4"><div class="num">5000<span>+</span></div><div class="lb">线上传播</div></div>
+</div>
+</div>
+</section>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Honors</span><h2>获奖荣誉</h2><p>每一份认可都是我们前行的动力</p></div>
+<div class="ag" id="ag" style="display:none">
+<div class="ac f f-d1"><div class="ai">&#127942;</div><h4>社会实践重点项目</h4><div class="af">校级 · 2025</div><p>获评校级大学生社会实践重点项目，获专项经费支持。</p></div>
+<div class="ac f f-d2"><div class="ai">&#127942;</div><h4>优秀实践团队</h4><div class="af">校级 · 2025</div><p>荣获"优秀实践团队"称号，调研成果获高度评价。</p></div>
+<div class="ac f f-d3"><div class="ai">&#127942;</div><h4>影像作品一等奖</h4><div class="af">省级 · 2025</div><p>非遗纪录短片在省级大学生影像展中荣获一等奖。</p></div>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w)">
+<div class="ct">
+<div class="st f"><span class="tag">Updates</span><h2>最新动态</h2><p>跟随我们的脚步，见证非遗调研的每一个精彩瞬间</p></div>
+<div class="ng" id="ng" style="display:none"></div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Media</span><h2>媒体报道</h2><p>社会各界的关注让非遗传承的呼声传得更远</p></div>
+<div class="ml" id="ml" style="display:none">
+<div class="mi f f-d1"><div class="mi2">&#128240;</div><div class="mb"><h4>黄山日报：青春力量守护非遗文化</h4><p>报道团队在<span class="ms">黄山日报 · 2025.08</span></div></div>
+<div class="mi f f-d2"><div class="mi2">&#128250;</div><div class="mb"><h4>安徽电视台：行者无疆·探迹非遗</h4><p>安徽电视台科教频道专题报道团队的实践故事。</p><span class="ms">安徽电视台 · 2025.09</span></div></div>
+<div class="mi f f-d3"><div class="mi2">&#128241;</div><div class="mb"><h4>微信公众号：非遗新生代</h4><p>知名文化类公众号发布团队调研手记。</p><span class="ms"></div></div>
+</div>
+</div>
+</section>
+
+<!-- 奖状查看弹窗 -->
+<div class="aw-modal" id="awModal"><div class="aw-c">
+<div class="aw-h"><div><h3 id="awTitle">奖状</h3><div class="aw-d" id="awFrom">来源</div></div><button class="aw-x" id="awClose">&#x2715;</button></div>
+<div class="aw-b"><img id="awImg" src="" alt="奖状"></div>
+</div></div>
+
+<!-- 报告查看弹窗 -->
+<div class="r-modal" id="rModal"><div class="rm-c">
+<div class="rm-h"><div><h2 id="rmTitle">报告标题</h2><div class="rm-d" id="rmDate">日期</div></div><button class="rm-x" id="rmClose">&#x2715;</button></div>
+<div class="rm-b" id="rmBody"></div>
+</div></div>
+
+<footer><div class="ct">
+<div class="fg"><div class="fb"><div class="fi">行</div><h3>行者无疆实践团</h3><p>以青春之足丈量华夏文脉，用青年视角记录非遗之美。我们一直在路上。</p></div>
+<div class="fc"><h4>导航</h4><a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a><a href="heritage.html">非遗</a><a href="results.html">成果</a><a href="contact.html">联系</a></div>
+<div class="fc"><h4>关注</h4><a>公众号：行者无疆实践团</a><a href="https://www.douyin.com/user/MS4wLjABAAAAfz5E1SatzunHGUvZ6Jbq5eg6WQTAG9EWiZdkhNYF-ga8Dtf8hMtG9Nzenn-le8iZ" target="_blank" rel="noopener">抖音官方号</a><a href="https://space.bilibili.com/383560973" target="_blank" rel="noopener">B站空间</a></div></div>
+<div class="ft"><span>&copy; 2025-2026 行者无疆实践团</span><span><a href="#">皖ICP备 2025XXXXXXXX 号</a></span></div>
+</div></footer>
+<button id="bt">&#8593;</button>
+<script>
+(function(){
+'use strict';
+document.getElementById('bt').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('scroll',function(){document.getElementById('bt').classList.toggle('s',window.scrollY>500)});
+var nb=document.getElementById('nb');window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>60)});
+var h=document.getElementById('hm'),n=document.getElementById('nl');
+if(h){h.addEventListener('click',function(){h.classList.toggle('active');n.classList.toggle('open')});
+n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){h.classList.remove('active');n.classList.remove('open')})})}
+var fe=document.querySelectorAll('.f');
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});fe.forEach(function(el){o.observe(el)})}
+else fe.forEach(function(el){el.classList.add('s')});
+
+var ts={photos:document.getElementById('gp'),reports:document.getElementById('gr'),works:document.getElementById('gw'),video:document.getElementById('gv')};
+document.querySelectorAll('.tbs button').forEach(function(b){
+b.addEventListener('click',function(){
+document.querySelectorAll('.tbs button').forEach(function(x){x.classList.remove('active')});
+this.classList.add('active');var t=this.getAttribute('data-t');
+Object.keys(ts).forEach(function(k){ts[k].style.display=(k===t)?'grid':'none'});
+})});
+
+fetch('/api/results').then(function(r){return r.json()}).then(function(d){
+if(!d)return;
+/* 统计 */
+var si=document.querySelectorAll('#sg .si');
+d.stats.forEach(function(s,i){if(si[i]){si[i].querySelector('.num').innerHTML=s.num;si[i].querySelector('.lb').textContent=s.label}});
+	/* 实践照片 */
+	var gp=document.getElementById('gp');if(gp&&d.galleries&&d.galleries.photos){gp.innerHTML='';
+	d.galleries.photos.forEach(function(p,i){
+	var div=document.createElement('div');div.className='gi f f-d'+(i%3+1);
+	div.innerHTML='<img src="'+p.src+'" alt="'+p.label+'" loading="lazy"><div class="ov"><span>'+p.label+'</span></div>';gp.appendChild(div)});
+	if('IntersectionObserver'in window){var op=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');op.unobserve(e.target)}})},{threshold:0.12});gp.querySelectorAll('.f').forEach(function(el){op.observe(el)})}}
+	/* 文创作品 */
+	var gw=document.getElementById('gw');if(gw&&d.galleries&&d.galleries.works){gw.innerHTML='';
+	gw.className='gg f';
+	d.galleries.works.forEach(function(w,i){
+	var el=w.url?document.createElement('a'):document.createElement('div');el.className='gi f f-d'+(i%3+1);
+	if(w.url){el.href=w.url;el.target='_blank';el.rel='noopener';el.style.cursor='pointer'}
+	if(w.image){el.innerHTML='<div class="gi-img" style="background-image:url('+w.image+');height:100%;background-size:cover;background-position:center;aspect-ratio:4/3;border-radius:var(--r)"></div><div class="ov"><span>'+w.title+'</span></div>'}
+	else{el.style.background='linear-gradient(135deg,var(--ag),#5a9a7a)';el.style.display='flex';el.style.alignItems='center';el.style.justifyContent='center';el.style.color='#fff';el.style.aspectRatio='4/3';el.style.borderRadius='var(--r)';el.innerHTML='<div style="text-align:center"><div style="font-size:30px;margin-bottom:8px">&#9998;</div><span style="font-size:14px;letter-spacing:1px">'+w.title+'</span><br><span style="font-size:11px;opacity:0.6">'+(w.desc||'')+'</span></div>'}
+	gw.appendChild(el)});
+	if('IntersectionObserver'in window){var ow=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');ow.unobserve(e.target)}})},{threshold:0.12});gw.querySelectorAll('.f').forEach(function(el){ow.observe(el)})}}
+/* 获奖荣誉 */
+var ag=document.querySelector('.ag');if(ag&&d.awards){ag.innerHTML='';
+d.awards.forEach(function(a,i){
+var div=document.createElement('div');div.className='ac f f-d'+(i%3+1);
+div.innerHTML='<div class="ai">&#127942;</div><h4>'+a.title+'</h4><div class="af">'+(a.from||'')+'</div><p>'+(a.desc||'')+'</p>';if(a.photo){div.style.cursor='pointer';(function(p,t,f){div.addEventListener('click',function(){window.openAward(p,t,f)})})(a.photo,a.title,a.from)}ag.appendChild(div)});ag.style.display='';
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});ag.querySelectorAll('.f').forEach(function(el){o.observe(el)})}}
+/* 媒体报道 */
+var ml=document.querySelector('.ml');if(ml&&d.media){ml.innerHTML='';
+d.media.forEach(function(m,i){
+var el=m.url?document.createElement('a'):document.createElement('div');el.className='mi f f-d'+(i%3+1);if(m.url){el.href=m.url;el.target='_blank';el.rel='noopener';el.style.cursor='pointer'}
+el.innerHTML='<div class="mi2">&#128240;</div><div class="mb"><h4>'+m.title+'</h4><p>'+(m.desc||'')+'</p><span class="ms">'+(m.source||'')+'</span></div>'+(m.image?'<div class="mimg" style="background-image:url('+m.image+')"></div>':'');ml.appendChild(el)});ml.style.display='';
+if('IntersectionObserver'in window){var o2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o2.unobserve(e.target)}})},{threshold:0.12});ml.querySelectorAll('.f').forEach(function(el){o2.observe(el)})}}
+/* 调研报告 */
+fetch('/api/heritage').then(function(r2){return r2.json()}).then(function(hd){
+	var gr=document.getElementById('gr');if(!gr||!hd||!hd.reports)return;window._reports={};gr.innerHTML='';
+hd.reports.forEach(function(r,i){window._reports[r.id]=r;
+var div=document.createElement('div');div.className='rc f f-d'+(i%3+1);
+var bg=r.cover||'images/placeholder.jpg';
+div.innerHTML='<div class="ri" style="background-image:url('+bg+')"><div class="rd">'+(r.date||'')+'</div></div><div class="rb"><h4>'+r.title+'</h4><div class="rl2">调研报告</div><p>'+(r.summary||'')+'</p></div>';
+(function(rid){div.addEventListener('click',function(){openReport(rid)})})(r.id);
+gr.appendChild(div)});
+if('IntersectionObserver'in window){var o3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o3.unobserve(e.target)}})},{threshold:0.12});gr.querySelectorAll('.f').forEach(function(el){o3.observe(el)})}}).catch(function(){})
+/* B站视频 */
+if(d.galleries&&d.galleries.video_bvid){document.querySelectorAll('.ve iframe').forEach(function(f){f.src=f.src.replace(/bvid=[^&]+/,'bvid='+d.galleries.video_bvid)})};var ab=document.querySelector('.tbs .active');if(ab)ab.click()
+}).catch(function(){});
+/* 最新动态 */
+fetch('/api/news').then(function(r){return r.json()}).then(function(d){
+ if(!d||!d.length)return;var ng=document.getElementById('ng');if(!ng)return;ng.innerHTML='';ng.style.display='';
+ d.forEach(function(item,i){var c=document.createElement('div');c.className='nc f f-d'+(i+1);c.innerHTML='<div class="ni" style="background-image:url('+item.image+')"></div><div class="nb"><div class="nd">'+(item.date.replace('年','.').replace('月','')||'')+'</div><h4>'+item.title+'</h4><p>'+item.desc+'</p></div>';ng.appendChild(c)});
+ if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});ng.querySelectorAll('.f').forEach(function(el){o.observe(el)})}
+}).catch(function(){});
+
+function openReport(id){
+ if(!window._reports)return;var r=window._reports[id];if(!r)return;
+ document.getElementById('rmTitle').textContent=r.title;
+ document.getElementById('rmDate').textContent=r.date||'';
+ document.getElementById('rmBody').innerHTML=(r.content||'<p style="color:#8a8580;font-size:14px;">暂无内容</p>')+'<div class="rm-ft"><a href="'+(r.page||'#')+'" class="rm-cl" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px" target="_blank">&#128196; 查看详情</a><button class="rm-cl" onclick="closeReport()">关闭</button></div>';
+ document.getElementById('rModal').classList.add('open');
+ document.body.style.overflow='hidden';
+}
+window.closeReport=function(){document.getElementById('rModal').classList.remove('open');document.body.style.overflow=''};
+document.getElementById('rmClose').addEventListener('click',window.closeReport);
+document.getElementById('rModal').addEventListener('click',function(e){if(e.target===this)window.closeReport()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeReport()});
+})();
+window.openAward=function(p,t,f){
+ if(!p)return;
+ document.getElementById('awTitle').textContent=t||'奖状';
+ document.getElementById('awFrom').textContent=f||'';
+ document.getElementById('awImg').src=p;
+ document.getElementById('awModal').classList.add('open');
+ document.body.style.overflow='hidden';
+};
+window.closeAward=function(){document.getElementById('awModal').classList.remove('open');document.body.style.overflow=''};
+document.getElementById('awClose').addEventListener('click',window.closeAward);
+document.getElementById('awModal').addEventListener('click',function(e){if(e.target===this)window.closeAward()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeAward()});
+</script></body></html>

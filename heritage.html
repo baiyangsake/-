@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>非遗 | 行者无疆实践团</title>
+<style>
+:root{--b:#0d0d0f;--b2:#1a1a1e;--w:#f8f6f2;--w2:#f0ece6;--a:#c4492c;--a2:#a83a20;--ag:#3d7a5a;--t:#1a1a1c;--tl:#e8e4de;--g:#d5d0ca;--g2:#8a8580;--sh:0 8px 32px rgba(0,0,0,0.08);--sh2:0 16px 48px rgba(0,0,0,0.14);--r:16px;--rs:8px;--tr:0.5s cubic-bezier(0.22,1,0.36,1);--fs:'Inter','PingFang SC','Microsoft YaHei',sans-serif;--fs2:'STKaiti','KaiTi','Noto Serif SC',serif;--nh:72px;--mw:1200px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nh)}
+body{font-family:var(--fs);color:var(--t);background:var(--w);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}button{cursor:pointer;touch-action:manipulation;font-family:var(--fs)}img{max-width:100%;display:block;height:auto}ul{list-style:none}::selection{background:var(--a);color:#fff}
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:1000;transition:all 0.6s}
+.navbar::before{content:'';position:absolute;inset:0;background:rgba(13,13,15,0.85);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,0.06);opacity:0;transition:opacity 0.6s}
+.navbar.scrolled::before{opacity:1}
+.navbar .in{position:relative;z-index:1;max-width:var(--mw);margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nl{display:flex;align-items:center;gap:12px;color:var(--tl);font-family:var(--fs2);font-size:20px;letter-spacing:3px}
+.nl .ic{width:34px;height:34px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--a)}
+.nlk{display:flex;gap:2px}
+.nlk a{color:rgba(255,255,255,0.55);padding:8px 20px;border-radius:var(--rs);font-size:14px;letter-spacing:0.5px;transition:all 0.3s;position:relative}
+.nlk a::after{content:'';position:absolute;bottom:4px;left:20px;right:20px;height:1.5px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform 0.4s}
+.nlk a:hover{color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.05)}
+.nlk a:hover::after{transform:scaleX(1);transform-origin:left}
+.nlk a.active{color:#fff}.nlk a.active::after{transform:scaleX(1)}
+.hm{display:none;flex-direction:column;gap:5px;padding:12px;margin:-8px;background:none;border:none;z-index:10}
+.hm span{display:block;width:22px;height:1.5px;background:var(--tl);border-radius:2px;transition:all 0.4s}
+.hm.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hm.active span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hm.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.ph{padding:calc(var(--nh) + 60px) 0 48px;background:linear-gradient(135deg,var(--b),var(--b2));text-align:center;position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none}
+.ph .bc{color:var(--g2);font-size:13px;margin-bottom:14px;letter-spacing:1px;position:relative;z-index:1}
+.ph .bc a{color:var(--g2)}.ph .bc a:hover{color:var(--a)}.ph .bc span{color:#fff}
+.ph h1{font-family:var(--fs2);font-size:clamp(30px,3.8vw,42px);color:#fff;letter-spacing:5px;font-weight:400;position:relative;z-index:1}
+.ph .sub{color:rgba(255,255,255,0.4);font-size:13px;letter-spacing:3px;margin-top:10px;position:relative;z-index:1}
+.ct{max-width:var(--mw);margin:0 auto;padding:0 32px}
+.sp{padding:80px 0}
+.st{text-align:center;margin-bottom:48px}
+.st .tag{display:inline-block;font-size:11px;letter-spacing:4px;color:var(--a);text-transform:uppercase;margin-bottom:10px;font-weight:500}
+.st h2{font-family:var(--fs2);font-size:clamp(26px,3.2vw,36px);color:var(--b);letter-spacing:4px;font-weight:400}
+.st h2::after{content:'';display:block;width:36px;height:1.5px;background:var(--a);margin:14px auto 0}
+.st p{color:var(--g2);margin-top:10px;font-size:14px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.f{opacity:0;transform:translateY(30px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.f.s{opacity:1;transform:translateY(0)}
+.f-d1{transition-delay:0.1s}.f-d2{transition-delay:0.2s}.f-d3{transition-delay:0.3s}.f-d4{transition-delay:0.4s}
+.hg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hc{background:#fff;border-radius:var(--r);padding:32px 24px;box-shadow:var(--sh);transition:all 0.5s;position:relative;overflow:hidden}
+.hc::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:linear-gradient(180deg,var(--a),var(--ag));transition:height 0.6s}
+.hc:hover::before{height:100%}
+.hc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.hc .num{font-family:var(--fs2);font-size:40px;color:rgba(196,73,44,0.08);line-height:1;margin-bottom:-6px}
+.hc h3{font-family:var(--fs2);font-size:18px;color:var(--b);letter-spacing:2px;margin-bottom:8px}
+.hc .hl{font-size:11px;color:var(--a);letter-spacing:1px;margin-bottom:10px}
+.hc p{color:var(--g2);font-size:14px;line-height:1.8}
+.hc ul{margin-top:12px}
+.hc ul li{font-size:13px;color:var(--g2);padding:4px 0 4px 16px;position:relative}
+.hc ul li::before{content:'◆';position:absolute;left:0;color:var(--ag);font-size:8px}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
+.si{text-align:center;padding:20px 10px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);transition:all 0.5s}
+.si:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.si .num{font-family:var(--fs2);font-size:30px;color:var(--a);letter-spacing:2px}
+.si .num span{font-size:16px}
+.si .lb{font-size:11px;color:var(--g2);letter-spacing:1px;margin-top:4px}
+.qg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.qc{background:#fff;border-radius:var(--r);padding:28px 24px;box-shadow:var(--sh);border-left:3px solid var(--a);position:relative}
+.qc .qi{font-size:32px;color:rgba(196,73,44,0.08);position:absolute;top:12px;right:16px;font-family:var(--fs2);line-height:1}
+.qc p{color:var(--g2);font-size:14px;line-height:1.9;font-style:italic;margin-bottom:8px}
+.qc .au{font-size:12px;color:var(--a);letter-spacing:1px}
+.qc .au span{color:var(--g2);font-size:11px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.vc{background:#fff;border-radius:var(--r);padding:28px 24px;text-align:center;box-shadow:var(--sh);border-top:3px solid var(--ag);transition:all 0.5s}
+.vc:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.vc .vn{font-family:var(--fs2);font-size:26px;color:var(--ag);letter-spacing:2px;margin-bottom:8px}
+.vc h4{font-family:var(--fs2);font-size:15px;color:var(--b);letter-spacing:1px;margin-bottom:6px}
+.vc p{color:var(--g2);font-size:13px;line-height:1.7}
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ec{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh);transition:all 0.5s}
+.ec:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.ec .ei{height:150px;background-size:cover;background-position:center}
+.ec .eb{padding:18px 20px 22px}
+.ec .eb h4{font-family:var(--fs2);font-size:15px;color:var(--b);letter-spacing:1px;margin-bottom:2px}
+.ec .eb .el{font-size:11px;color:var(--a);letter-spacing:1px;margin-bottom:6px}
+.ec .eb p{color:var(--g2);font-size:13px;line-height:1.7}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rc{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh);transition:all 0.5s;cursor:pointer}
+.rc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.rc .ri{height:160px;background-size:cover;background-position:center;position:relative}
+.rc .ri .rd{position:absolute;bottom:10px;left:14px;background:rgba(13,13,15,0.75);color:#fff;padding:3px 12px;border-radius:12px;font-size:11px;letter-spacing:1px;backdrop-filter:blur(4px)}
+.rc .rb{padding:20px 22px 24px}
+.rc .rb h4{font-family:var(--fs2);font-size:16px;color:var(--b);letter-spacing:1px;margin-bottom:4px;line-height:1.5}
+.rc .rb .rl2{font-size:12px;color:var(--a);margin-bottom:6px;letter-spacing:0.5px}
+.rc .rb p{color:var(--g2);font-size:13px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 报告弹窗 */
+.r-modal{position:fixed;inset:0;z-index:2000;background:rgba(13,13,15,0.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:40px}
+.r-modal.open{display:flex}
+.r-modal .rm-c{background:#fff;border-radius:var(--r);max-width:720px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,0.25);position:relative;-webkit-overflow-scrolling:touch}
+.r-modal .rm-h{padding:28px 32px 16px;border-bottom:1px solid var(--w2);display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
+.r-modal .rm-h h2{font-family:var(--fs2);font-size:20px;color:var(--b);letter-spacing:2px;margin:0}
+.r-modal .rm-h .rm-d{font-size:12px;color:var(--g2);margin-top:4px}
+.r-modal .rm-h .rm-x{width:32px;height:32px;border-radius:50%;border:none;background:var(--w2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#666;flex-shrink:0;transition:all 0.2s}
+.r-modal .rm-h .rm-x:hover{background:var(--a);color:#fff}
+.r-modal .rm-b{padding:24px 32px 36px}
+.r-modal .rm-b h3{font-family:var(--fs2);font-size:17px;color:var(--b);letter-spacing:1px;margin:20px 0 8px}
+.r-modal .rm-b h3:first-child{margin-top:0}
+.r-modal .rm-b p{color:var(--g2);font-size:14px;line-height:1.9;margin-bottom:10px}
+.r-modal .rm-b .rm-ft{padding-top:16px;border-top:1px solid var(--w2);margin-top:20px;font-size:12px;color:var(--g2);display:flex;justify-content:space-between;align-items:center}
+.r-modal .rm-b .rm-ft .rm-cl{background:var(--a);color:#fff;border:none;padding:8px 22px;border-radius:6px;font-size:13px;cursor:pointer;transition:all 0.2s}
+.r-modal .rm-b .rm-ft .rm-cl:hover{background:var(--a2)}
+
+footer{background:var(--b);color:var(--g2);padding:56px 0 28px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.fb .fi{width:36px;height:36px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--a);margin-bottom:10px}
+.fb h3{font-family:var(--fs2);font-size:17px;letter-spacing:2px;margin-bottom:8px;color:#fff;font-weight:400}
+.fb p{font-size:13px;color:var(--g2);line-height:1.8;max-width:340px}
+.fc h4{font-size:13px;letter-spacing:2px;margin-bottom:12px;color:#fff;font-weight:500}
+.fc a{display:block;font-size:13px;color:var(--g2);padding:3px 0;transition:color 0.3s}
+.fc a:hover{color:var(--a)}
+.ft{border-top:1px solid rgba(255,255,255,0.04);padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.25)}
+.ft a{color:rgba(255,255,255,0.25)}.ft a:hover{color:var(--a)}
+#bt{position:fixed;bottom:28px;right:28px;width:40px;height:40px;background:var(--b2);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:99;opacity:0;visibility:hidden;transition:all 0.4s;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+#bt.s{opacity:1;visibility:visible}
+#bt:hover{background:var(--a);transform:translateY(-3px);box-shadow:0 6px 20px rgba(196,73,44,0.3)}
+@media(max-width:1024px){
+  .hg{grid-template-columns:repeat(2,1fr)}.sg{grid-template-columns:repeat(3,1fr)}.qg{grid-template-columns:1fr}.vg{grid-template-columns:1fr}.eg{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .navbar .in{padding:0 20px}
+  .nlk{position:fixed;top:var(--nh);left:0;right:0;background:rgba(13,13,15,0.98);flex-direction:column;padding:12px 20px;gap:0;transform:translateY(-120%);transition:transform 0.5s;backdrop-filter:blur(20px);z-index:999;display:flex;border-bottom:1px solid rgba(255,255,255,0.04)}
+  .nlk.open{transform:translateY(0)}.nlk a{padding:14px 16px;border-radius:0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:15px}
+  .nlk a::after{display:none}.hm{display:flex}
+  .sp{padding:56px 0}.ph{padding:calc(var(--nh) + 40px) 0 36px}.ph h1{letter-spacing:4px}.ct{padding:0 20px}
+  .hg{grid-template-columns:1fr;gap:20px}.sg{grid-template-columns:repeat(2,1fr);gap:12px}.si .num{font-size:24px}
+  .qg{gap:20px}.qg .qc{padding:20px}.eg{grid-template-columns:1fr;gap:16px}
+  .fg{grid-template-columns:1fr;gap:24px}.ft{flex-direction:column;gap:6px;text-align:center}
+  #bt{bottom:20px;right:20px;width:36px;height:36px;font-size:13px}
+}
+@media(max-width:480px){
+  .sg{grid-template-columns:repeat(2,1fr);gap:8px}.si{padding:14px 6px}.si .num{font-size:20px}.ct{padding:0 16px}
+}
+</style>
+</head><body>
+
+<nav class="navbar" id="nb"><div class="in">
+<a href="index.html" class="nl"><span class="ic">行</span>行者无疆</a>
+<div class="nlk" id="nl">
+<a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a>
+<a href="heritage.html" class="active">非遗</a><a href="results.html">成果</a><a href="contact.html">联系</a>
+</div>
+<button class="hm" id="hm" aria-label="菜单"><span></span><span></span><span></span></button>
+</div></nav>
+
+<div class="ph"><div class="bc"><a href="index.html">首页</a> / <span>非遗</span></div><h1>非遗调研</h1><p class="sub">INTANGIBLE CULTURAL HERITAGE</p></div>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Categories</span><h2>调研类别</h2><p>聚焦非遗文化的田野调查与学术记录，为文化传承贡献青年智慧</p></div>
+<div class="hg" id="hg">
+<div class="hc f f-d1"><div class="num">01</div><h3>文房四宝</h3><div class="hl">Four Treasures</div><p>深入皖南泾县、歙县，系统调研宣纸、徽墨、歙砚、宣笔的制作技艺与传承现状。</p><ul><li>宣纸制作技艺 — 泾县</li><li>徽墨制作技艺 — 歙县</li><li>歙砚雕刻技艺 — 歙县</li><li>宣笔制作技艺 — 泾县</li></ul></div>
+<div class="hc f f-d2"><div class="num">02</div><h3>传统手工艺</h3><div class="hl">Traditional Crafts</div><p>走访景德镇、乌镇等地，调研陶瓷、蓝印花布、剪纸等传统手工艺的现代传承与创新。</p><ul><li>景德镇手工制瓷 — 景德镇</li><li>蓝印花布印染 — 乌镇</li><li>胶东剪纸艺术 — 青岛</li><li>即墨花边编织 — 即墨</li></ul></div>
+<div class="hc f f-d3"><div class="num">03</div><h3>民俗文化</h3><div class="hl">Folk Culture</div><p>记录各地民俗活动与传统文化实践，探索民俗文化在当代社会的价值重构与活化利用路径。</p><ul><li>徽州民俗与宗族文化</li><li>乌镇香市与水乡民俗</li><li>皖南傩戏与民间艺术</li><li>海洋民俗文化</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Data</span><h2>调研数据</h2><p>一组数据见证我们对非遗的执着</p></div>
+<div class="sg" id="sg">
+<div class="si f f-d1"><div class="num">30<span>+</span></div><div class="lb">调研非遗项目</div></div>
+<div class="si f f-d2"><div class="num">20<span>+</span></div><div class="lb">走访传承人</div></div>
+<div class="si f f-d3"><div class="num">10<span>+</span></div><div class="lb">万字调研笔记</div></div>
+<div class="si f f-d4"><div class="num">8</div><div class="lb">调研地市</div></div>
+<div class="si f f-d4"><div class="num">3</div><div class="lb">非遗类别</div></div>
+<div class="si f f-d4"><div class="num">5<span>+</span></div><div class="lb">场汇报展览</div></div>
+</div>
+</div>
+</section>
+
+<section class="sp">
+<div class="ct">
+<section class="sp" 
+<div class="ct">
+<div class="st f"><span class="tag">Reports</span><h2>调研报告</h2><p>点击查看完整调研报告，深入了解非遗调研成果</p></div>
+<div class="rg" id="rg"></div>
+</div>
+</section>
+
+<!-- 报告查看弹窗 -->
+<div class="r-modal" id="rModal"><div class="rm-c">
+<div class="rm-h"><div><h2 id="rmTitle">报告标题</h2><div class="rm-d" id="rmDate">日期</div></div><button class="rm-x" id="rmClose">&#x2715;</button></div>
+<div class="rm-b" id="rmBody"></div>
+</div></div>
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Voices</span><h2>传承人语录</h2><p>倾听守护者的心声，感受技艺背后的温度</p></div>
+<div class="qg" id="qg">
+<div class="qc f f-d1"><div class="qi">&#8220;</div><p>宣纸的制作，每一刀都是与时间的对话。一百零八道工序，少一道都不行。</p><div class="au">—— 宣纸传承人 <span>· 安徽泾县</span></div></div>
+<div class="qc f f-d2"><div class="qi">&#8220;</div><p>做瓷器七分在人，三分在天。窑火烧的不是泥巴，是人的心性。</p><div class="au">—— 制瓷传承人 <span>· 江西景德镇</span></div></div>
+<div class="qc f f-d3"><div class="qi">&#8220;</div><p>蓝印花布的花纹每一个都有说法，希望年轻人能把老花样传下去。</p><div class="au">—— 蓝印花布传承人 <span>· 浙江乌镇</span></div></div>
+<div class="qc f f-d4"><div class="qi">&#8220;</div><p>歙砚雕刻讲究因石施艺，每一方砚台都是独一无二的。</p><div class="au">—— 歙砚传承人 <span>· 安徽歙县</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Value</span><h2>调研价值</h2><p>非遗调研的意义不仅在于记录，更在于传承与活化</p></div>
+<div class="vg">
+<div class="vc f f-d1"><div class="vn">01</div><h4>文化记录</h4><p>通过多媒体手段为濒危非遗项目建立完整数字档案，留存珍贵的文化记忆。</p></div>
+<div class="vc f f-d2"><div class="vn">02</div><h4>学术研究</h4><p>撰写高质量调研报告，为非遗保护政策的制定提供一手资料与学术支撑。</p></div>
+<div class="vc f f-d3"><div class="vn">03</div><h4>社会传播</h4><p>通过新媒体与展览活动将非遗带入公众视野，激发社会关注与参与。</p></div>
+</div>
+</div>
+</section>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">More</span><h2>更多非遗项目</h2><p>我们的调研范围还在不断扩展</p></div>
+<div class="eg">
+<div class="ec f f-d1"><div class="ei" style="background-image:url('images/papercut_600x400.jpg')"></div><div class="eb"><h4>剪纸艺术</h4><div class="el">山东 · 青岛</div><p>胶东剪纸以细腻线条和丰富文化内涵著称。</p></div></div>
+<div class="ec f f-d2"><div class="ei" style="background-image:url('images/lacquer_600x400.jpg')"></div><div class="eb"><h4>徽州漆器</h4><div class="el">安徽 · 黄山</div><p>菠萝漆、漆砂砚等工艺闻名，国家级非遗。</p></div></div>
+<div class="ec f f-d3"><div class="ei" style="background-image:url('images/nuo_600x400.jpg')"></div><div class="eb"><h4>皖南傩戏</h4><div class="el">安徽 · 池州</div><p>古老戏剧活化石，以独特面具文化著称。</p></div></div>
+</div>
+</div>
+</section>
+<footer>
+<div class="ct">
+<div class="fg">
+<div class="fb"><div class="fi">行</div><h3>行者无疆实践团</h3><p>以青春之足丈量华夏文脉，用青年视角记录非遗之美。我们一直在路上。</p></div>
+<div class="fc"><h4>导航</h4><a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a><a href="heritage.html">非遗</a><a href="results.html">成果</a><a href="contact.html">联系</a></div>
+<div class="fc"><h4>关注</h4><a>公众号：行者无疆实践团</a><a href="https://www.douyin.com/user/MS4wLjABAAAAfz5E1SatzunHGUvZ6Jbq5eg6WQTAG9EWiZdkhNYF-ga8Dtf8hMtG9Nzenn-le8iZ" target="_blank" rel="noopener">抖音官方号</a><a href="https://space.bilibili.com/383560973" target="_blank" rel="noopener">B站空间</a></div>
+</div>
+<div class="ft"><span>&copy; 2025-2026 行者无疆实践团</span><span><a href="#">皖ICP备 2025XXXXXXXX 号</a></span></div>
+</div>
+</footer>
+
+<button id="bt">&#8593;</button>
+
+<script>
+(function(){
+'use strict';
+document.getElementById('bt').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('scroll',function(){document.getElementById('bt').classList.toggle('s',window.scrollY>500)});
+var nb=document.getElementById('nb');window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>60)});
+var h=document.getElementById('hm'),n=document.getElementById('nl');
+if(h){h.addEventListener('click',function(){h.classList.toggle('active');n.classList.toggle('open')});
+n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){h.classList.remove('active');n.classList.remove('open')})})}
+var fe=document.querySelectorAll('.f');
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});fe.forEach(function(el){o.observe(el)})}
+else fe.forEach(function(el){el.classList.add('s')});
+
+fetch('/api/heritage').then(function(r){return r.json()}).then(function(d){
+if(!d)return;
+/* 非遗类别 */
+var hg=document.getElementById('hg');if(hg&&d.categories){hg.innerHTML='';
+d.categories.forEach(function(c,i){
+var div=document.createElement('div');div.className='hc f f-d'+(i%3+1);
+var lis='';if(c.items)c.items.forEach(function(it){lis+='<li>'+it+'</li>'});
+div.innerHTML='<div class="num">'+c.num+'</div><h3>'+c.title+'</h3><div class="hl">'+(c.en_title||'')+'</div><p>'+c.desc+'</p><ul>'+lis+'</ul>';hg.appendChild(div)});
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});hg.querySelectorAll('.f').forEach(function(el){o.observe(el)})}}
+/* 语录 */
+var qg=document.getElementById('qg');if(qg&&d.quotes){qg.innerHTML='';
+d.quotes.forEach(function(q,i){
+var div=document.createElement('div');div.className='qc f f-d'+(i%4+1);
+div.innerHTML='<div class="qi">&#8220;</div><p>"'+q.text+'"</p><div class="au">—— '+q.author+' <span>· '+q.from+'</span></div>';qg.appendChild(div)});
+if('IntersectionObserver'in window){var o2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o2.unobserve(e.target)}})},{threshold:0.12});qg.querySelectorAll('.f').forEach(function(el){o2.observe(el)})}}
+/* 统计 */
+var si=document.querySelectorAll('#sg .si');
+d.stats.forEach(function(s,i){if(si[i]){si[i].querySelector('.num').innerHTML=s.num;si[i].querySelector('.lb').textContent=s.label}});
+/* 更多非遗项目 */
+var eg=document.querySelector('.eg');if(eg&&d.extra_items){eg.innerHTML='';
+d.extra_items.forEach(function(e,i){
+var div=document.createElement('div');div.className='ec f f-d'+(i%3+1);
+div.innerHTML='<div class="ei" style="background-image:url('+(e.image||'images/placeholder.jpg')+')"></div><div class="eb"><h4>'+e.title+'</h4><div class="el">'+(e.location||'')+'</div><p>'+(e.desc||'')+'</p></div>';eg.appendChild(div)});
+if('IntersectionObserver'in window){var o3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o3.unobserve(e.target)}})},{threshold:0.12});eg.querySelectorAll('.f').forEach(function(el){o3.observe(el)})}}
+	/* 调研报告 */
+	var rg=document.getElementById('rg');if(rg&&d.reports){window._reports={};rg.innerHTML='';
+	d.reports.forEach(function(r,i){window._reports[r.id]=r;
+	var div=document.createElement('div');div.className='rc f f-d'+(i%3+1);
+	var bg=r.cover||'images/placeholder.jpg';
+	div.innerHTML='<div class="ri" style="background-image:url('+bg+')"><div class="rd">'+(r.date||'')+'</div></div><div class="rb"><h4>'+r.title+'</h4><div class="rl2">调研报告</div><p>'+(r.summary||'')+'</p></div>';
+	(function(rid){div.addEventListener('click',function(){openReport(rid)})})(r.id);
+	rg.appendChild(div)});
+	if('IntersectionObserver'in window){var o4=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o4.unobserve(e.target)}})},{threshold:0.12});rg.querySelectorAll('.f').forEach(function(el){o4.observe(el)})}}
+}).catch(function(){});
+
+	function openReport(id){
+	 if(!window._reports)return;var r=window._reports[id];if(!r)return;
+	 document.getElementById('rmTitle').textContent=r.title;
+	 document.getElementById('rmDate').textContent=r.date||'';
+	 document.getElementById('rmBody').innerHTML=(r.content||'<p style="color:#8a8580;font-size:14px;">暂无内容</p>')+'<div class="rm-ft"><a href="'+(r.page||'#')+'" class="rm-cl" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px" target="_blank">&#128196; 查看详情</a><button class="rm-cl" onclick="closeReport()">关闭</button></div>';
+	 document.getElementById('rModal').classList.add('open');
+	 document.body.style.overflow='hidden';
+	}
+	window.closeReport=function(){document.getElementById('rModal').classList.remove('open');document.body.style.overflow=''};
+	document.getElementById('rmClose').addEventListener('click',window.closeReport);
+	document.getElementById('rModal').addEventListener('click',function(e){if(e.target===this)window.closeReport()});
+	document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeReport()});
+})();
+</script></body></html>

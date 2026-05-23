@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% set active = 'dashboard' %}
+{% block page_title %}控制台{% endblock %}
+{% block content %}
+<div class="grid-2" style="margin-bottom:24px;">
+    <div class="stat-card"><div class="num">{{ stats.team }}</div><div class="label">团队成员</div></div>
+    <div class="stat-card"><div class="num">{{ stats.practice }}</div><div class="label">实践地点</div></div>
+    <div class="stat-card"><div class="num">{{ stats.heritage }}</div><div class="label">非遗类别</div></div>
+    <div class="stat-card"><div class="num">{{ stats.news }}</div><div class="label">新闻动态</div></div>
+</div>
+
+<div class="card">
+    <h3>快速编辑入口</h3>
+    <div class="grid-2">
+        <a href="{{ url_for('admin_team') }}" style="display:block;padding:24px;background:#faf7f2;border-radius:8px;transition:all 0.2s;">
+            <div style="font-size:20px;margin-bottom:8px;">&#9679;</div>
+            <div style="font-size:15px;letter-spacing:1px;">团队介绍</div>
+            <div style="font-size:12px;color:#999490;margin-top:4px;">宗旨、成员、数据</div>
+        </a>
+        <a href="{{ url_for('admin_practice') }}" style="display:block;padding:24px;background:#faf7f2;border-radius:8px;transition:all 0.2s;">
+            <div style="font-size:20px;margin-bottom:8px;">&#9679;</div>
+            <div style="font-size:15px;letter-spacing:1px;">实践活动</div>
+            <div style="font-size:12px;color:#999490;margin-top:4px;">实践地点、方法、数据</div>
+        </a>
+        <a href="{{ url_for('admin_heritage') }}" style="display:block;padding:24px;background:#faf7f2;border-radius:8px;transition:all 0.2s;">
+            <div style="font-size:20px;margin-bottom:8px;">&#9679;</div>
+            <div style="font-size:15px;letter-spacing:1px;">非遗调研</div>
+            <div style="font-size:12px;color:#999490;margin-top:4px;">类别、语录、数据</div>
+        </a>
+        <a href="{{ url_for('admin_results') }}" style="display:block;padding:24px;background:#faf7f2;border-radius:8px;transition:all 0.2s;">
+            <div style="font-size:20px;margin-bottom:8px;">&#9679;</div>
+            <div style="font-size:15px;letter-spacing:1px;">成果展示</div>
+            <div style="font-size:12px;color:#999490;margin-top:4px;">统计、奖项、报道</div>
+        </a>
+        <a href="{{ url_for('admin_contact') }}" style="display:block;padding:24px;background:#faf7f2;border-radius:8px;transition:all 0.2s;">
+            <div style="font-size:20px;margin-bottom:8px;">&#9679;</div>
+            <div style="font-size:15px;letter-spacing:1px;">联系我们</div>
+            <div style="font-size:12px;color:#999490;margin-top:4px;">联系方式、FAQ</div>
+        </a>
+        <a href="{{ url_for('admin_news') }}" style="display:block;padding:24px;background:#faf7f2;border-radius:8px;transition:all 0.2s;">
+            <div style="font-size:20px;margin-bottom:8px;">&#9679;</div>
+            <div style="font-size:15px;letter-spacing:1px;">最新动态</div>
+            <div style="font-size:12px;color:#999490;margin-top:4px;">新闻条目管理</div>
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <h3>提示</h3>
+    <p style="font-size:14px;color:#666;line-height:1.8;">
+        修改内容后会自动保存到 <code style="background:#f0ebe6;padding:2px 8px;border-radius:4px;">data/</code> 目录下的 JSON 文件中。
+        要应用更改到前端页面，请确保通过 Flask 服务访问网站（<code style="background:#f0ebe6;padding:2px 8px;border-radius:4px;">python app.py</code>）。
+    </p>
+</div>
+{% endblock %}

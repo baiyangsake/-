@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>实践 | 行者无疆实践团</title>
+<style>
+:root{--b:#0d0d0f;--b2:#1a1a1e;--w:#f8f6f2;--w2:#f0ece6;--a:#c4492c;--a2:#a83a20;--ag:#3d7a5a;--t:#1a1a1c;--tl:#e8e4de;--g:#d5d0ca;--g2:#8a8580;--sh:0 8px 32px rgba(0,0,0,0.08);--sh2:0 16px 48px rgba(0,0,0,0.14);--r:16px;--rs:8px;--tr:0.5s cubic-bezier(0.22,1,0.36,1);--fs:'Inter','PingFang SC','Microsoft YaHei',sans-serif;--fs2:'STKaiti','KaiTi','Noto Serif SC',serif;--nh:72px;--mw:1200px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nh)}
+body{font-family:var(--fs);color:var(--t);background:var(--w);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}button{cursor:pointer;touch-action:manipulation;font-family:var(--fs)}img{max-width:100%;display:block;height:auto}ul{list-style:none}::selection{background:var(--a);color:#fff}
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:1000;transition:all 0.6s}
+.navbar::before{content:'';position:absolute;inset:0;background:rgba(13,13,15,0.85);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,0.06);opacity:0;transition:opacity 0.6s}
+.navbar.scrolled::before{opacity:1}
+.navbar .in{position:relative;z-index:1;max-width:var(--mw);margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nl{display:flex;align-items:center;gap:12px;color:var(--tl);font-family:var(--fs2);font-size:20px;letter-spacing:3px}
+.nl .ic{width:34px;height:34px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--a)}
+.nlk{display:flex;gap:2px}
+.nlk a{color:rgba(255,255,255,0.55);padding:8px 20px;border-radius:var(--rs);font-size:14px;letter-spacing:0.5px;transition:all 0.3s;position:relative}
+.nlk a::after{content:'';position:absolute;bottom:4px;left:20px;right:20px;height:1.5px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform 0.4s}
+.nlk a:hover{color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.05)}
+.nlk a:hover::after{transform:scaleX(1);transform-origin:left}
+.nlk a.active{color:#fff}.nlk a.active::after{transform:scaleX(1)}
+.hm{display:none;flex-direction:column;gap:5px;padding:12px;margin:-8px;background:none;border:none;z-index:10}
+.hm span{display:block;width:22px;height:1.5px;background:var(--tl);border-radius:2px;transition:all 0.4s}
+.hm.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hm.active span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hm.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.ph{padding:calc(var(--nh) + 60px) 0 48px;background:linear-gradient(135deg,var(--b),var(--b2));text-align:center;position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none}
+.ph .bc{color:var(--g2);font-size:13px;margin-bottom:14px;letter-spacing:1px;position:relative;z-index:1}
+.ph .bc a{color:var(--g2)}.ph .bc a:hover{color:var(--a)}.ph .bc span{color:#fff}
+.ph h1{font-family:var(--fs2);font-size:clamp(30px,3.8vw,42px);color:#fff;letter-spacing:5px;font-weight:400;position:relative;z-index:1}
+.ph .sub{color:rgba(255,255,255,0.4);font-size:13px;letter-spacing:3px;margin-top:10px;position:relative;z-index:1}
+.ct{max-width:var(--mw);margin:0 auto;padding:0 32px}
+.sp{padding:80px 0}
+.st{text-align:center;margin-bottom:48px}
+.st .tag{display:inline-block;font-size:11px;letter-spacing:4px;color:var(--a);text-transform:uppercase;margin-bottom:10px;font-weight:500}
+.st h2{font-family:var(--fs2);font-size:clamp(26px,3.2vw,36px);color:var(--b);letter-spacing:4px;font-weight:400}
+.st h2::after{content:'';display:block;width:36px;height:1.5px;background:var(--a);margin:14px auto 0}
+.st p{color:var(--g2);margin-top:10px;font-size:14px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.f{opacity:0;transform:translateY(30px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.f.s{opacity:1;transform:translateY(0)}
+.f-d1{transition-delay:0.1s}.f-d2{transition-delay:0.2s}.f-d3{transition-delay:0.3s}.f-d4{transition-delay:0.4s}.f-d5{transition-delay:0.5s}
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.pc{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh);transition:all 0.5s;display:block;color:inherit}
+.pc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.pc .pi{height:210px;background-size:cover;background-position:center;position:relative}
+.pc .pi .tag{position:absolute;top:14px;left:14px;background:var(--a);color:#fff;padding:4px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;font-weight:500}
+.pc .pi .ov{position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(13,13,15,0.5))}
+.pc .bd{padding:22px 24px 26px}
+.pc .bd h3{font-family:var(--fs2);font-size:18px;color:var(--b);letter-spacing:2px;margin-bottom:6px}
+.pc .bd .meta{display:flex;gap:14px;font-size:12px;color:var(--g2);margin-bottom:10px}
+.pc .bd p{color:var(--g2);font-size:14px;line-height:1.8}
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
+.si{text-align:center;padding:20px 10px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);transition:all 0.5s}
+.si:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.si .num{font-family:var(--fs2);font-size:30px;color:var(--a);letter-spacing:2px}
+.si .num span{font-size:16px}
+.si .lb{font-size:11px;color:var(--g2);letter-spacing:1px;margin-top:4px}
+.mthg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mth{background:#fff;border-radius:var(--r);padding:28px 24px;box-shadow:var(--sh);transition:all 0.5s;border-top:3px solid var(--ag)}
+.mth:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.mth .ic{width:44px;height:44px;border-radius:50%;background:var(--ag);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;margin-bottom:14px}
+.mth h4{font-family:var(--fs2);font-size:16px;color:var(--b);letter-spacing:2px;margin-bottom:8px}
+.mth p{color:var(--g2);font-size:14px;line-height:1.7}
+.spg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.spc{border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--sh);transition:all 0.5s}
+.spc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.spc .si2{height:150px;background-size:cover;background-position:center;position:relative}
+.spc .si2 .tg{position:absolute;top:10px;left:10px;background:var(--a);color:#fff;padding:3px 12px;border-radius:14px;font-size:11px}
+.spc .sb2{padding:18px 20px 22px}
+.spc .sb2 h4{font-family:var(--fs2);font-size:15px;color:var(--b);letter-spacing:1px;margin-bottom:6px}
+.spc .sb2 p{color:var(--g2);font-size:13px;line-height:1.7}
+footer{background:var(--b);color:var(--g2);padding:56px 0 28px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.fb .fi{width:36px;height:36px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--a);margin-bottom:10px}
+.fb h3{font-family:var(--fs2);font-size:17px;letter-spacing:2px;margin-bottom:8px;color:#fff;font-weight:400}
+.fb p{font-size:13px;color:var(--g2);line-height:1.8;max-width:340px}
+.fc h4{font-size:13px;letter-spacing:2px;margin-bottom:12px;color:#fff;font-weight:500}
+.fc a{display:block;font-size:13px;color:var(--g2);padding:3px 0;transition:color 0.3s}
+.fc a:hover{color:var(--a)}
+.ft{border-top:1px solid rgba(255,255,255,0.04);padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.25)}
+.ft a{color:rgba(255,255,255,0.25)}.ft a:hover{color:var(--a)}
+#bt{position:fixed;bottom:28px;right:28px;width:40px;height:40px;background:var(--b2);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:99;opacity:0;visibility:hidden;transition:all 0.4s;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+#bt.s{opacity:1;visibility:visible}
+#bt:hover{background:var(--a);transform:translateY(-3px);box-shadow:0 6px 20px rgba(196,73,44,0.3)}
+@media(max-width:1024px){
+  .pg{grid-template-columns:1fr}.sg{grid-template-columns:repeat(3,1fr)}.mthg{grid-template-columns:1fr}.spg{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .navbar .in{padding:0 20px}
+  .nlk{position:fixed;top:var(--nh);left:0;right:0;background:rgba(13,13,15,0.98);flex-direction:column;padding:12px 20px;gap:0;transform:translateY(-120%);transition:transform 0.5s;backdrop-filter:blur(20px);z-index:999;display:flex;border-bottom:1px solid rgba(255,255,255,0.04)}
+  .nlk.open{transform:translateY(0)}.nlk a{padding:14px 16px;border-radius:0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:15px}
+  .nlk a::after{display:none}.hm{display:flex}
+  .sp{padding:56px 0}.ph{padding:calc(var(--nh) + 40px) 0 36px}.ph h1{letter-spacing:4px}.ct{padding:0 20px}
+  .pg{gap:20px}.sg{grid-template-columns:repeat(2,1fr);gap:12px}.si .num{font-size:24px}
+  .mthg{gap:20px}.spg{grid-template-columns:1fr;gap:16px}
+  .fg{grid-template-columns:1fr;gap:24px}.ft{flex-direction:column;gap:6px;text-align:center}
+  #bt{bottom:20px;right:20px;width:36px;height:36px;font-size:13px}
+}
+@media(max-width:480px){
+  .sg{grid-template-columns:repeat(2,1fr);gap:8px}.si{padding:14px 6px}.si .num{font-size:20px}.ct{padding:0 16px}
+}
+</style>
+</head><body>
+
+<nav class="navbar" id="nb"><div class="in">
+<a href="index.html" class="nl"><span class="ic">行</span>行者无疆</a>
+<div class="nlk" id="nl">
+<a href="index.html">首页</a><a href="team.html">团队</a>
+<a href="practice.html" class="active">实践</a><a href="heritage.html">非遗</a><a href="results.html">成果</a><a href="contact.html">联系</a>
+</div>
+<button class="hm" id="hm" aria-label="菜单"><span></span><span></span><span></span></button>
+</div></nav>
+
+<div class="ph"><div class="bc"><a href="index.html">首页</a> / <span>实践</span></div><h1>实践活动</h1><p class="sub">PRACTICE ACTIVITIES</p></div>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Locations</span><h2>实践足迹</h2><p>深入非遗文化发源地，用脚步丈量华夏文脉</p></div>
+<div class="pg" id="pg">
+<a href="wannan.html" class="pc f f-d1"><div class="pi" style="background-image:url('images/wn_800x500.jpg');background-image:url('images/wannan_800x500.jpg')"><span class="tag">皖南</span><div class="ov"></div></div><div class="bd"><h3>徽州文化调研</h3><div class="meta"><span>&#128197; 2025.07</span><span>&#128205; 安徽 · 黄山</span></div><p>走进徽州古村落，探访徽墨、歙砚制作技艺，记录徽派建筑营造技艺。</p></div></a>
+<a href="jingdezhen.html" class="pc f f-d2"><div class="pi" style="background-image:url('images/jdz_800x500.jpg');background-image:url('images/jingdezhen_800x500.jpg')"><span class="tag">景德镇</span><div class="ov"></div></div><div class="bd"><h3>千年瓷都考察</h3><div class="meta"><span>&#128197; 2025.08</span><span>&#128205; 江西 · 景德镇</span></div><p>深入古窑民俗博览区，调研手工制瓷技艺，体验青花瓷绘制。</p></div></a>
+<a href="wuzhen.html" class="pc f f-d3"><div class="pi" style="background-image:url('images/wz_800x500.jpg');background-image:url('images/wuzhen_800x500.jpg')"><span class="tag">乌镇</span><div class="ov"></div></div><div class="bd"><h3>水乡民俗记录</h3><div class="meta"><span>&#128197; 2025.09</span><span>&#128205; 浙江 · 乌镇</span></div><p>记录蓝印花布印染技艺、乌镇香市等非物质文化遗产。</p></div></a>
+<a href="qingdao.html" class="pc f f-d4"><div class="pi" style="background-image:url('images/qd_800x500.jpg');background-image:url('images/qingdao_800x500.jpg')"><span class="tag">青岛</span><div class="ov"></div></div><div class="bd"><h3>海滨非遗探访</h3><div class="meta"><span>&#128197; 2025.10</span><span>&#128205; 山东 · 青岛</span></div><p>调研胶东剪纸、即墨花边等传统手工艺，记录海洋文化之美。</p></div></a>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Data</span><h2>实践数据</h2><p>用脚步丈量大地，用数据见证成果</p></div>
+<div class="sg" id="sg">
+<div class="si f f-d1"><div class="num">4</div><div class="lb">实践省份</div></div>
+<div class="si f f-d2"><div class="num">8</div><div class="lb">实践城市</div></div>
+<div class="si f f-d3"><div class="num">30<span>+</span></div><div class="lb">走访传承人</div></div>
+<div class="si f f-d4"><div class="num">2000<span>+</span></div><div class="lb">调研照片</div></div>
+<div class="si f f-d5"><div class="num">100<span>+</span></div><div class="lb">调研天数</div></div>
+<div class="si f f-d5"><div class="num">50<span>+</span></div><div class="lb">万字笔记</div></div>
+</div>
+</div>
+</section>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Methods</span><h2>调研方法</h2><p>综合运用多种研究方法，确保调研的科学性与专业性</p></div>
+<div class="mthg">
+<div class="mth f f-d1"><div class="ic">&#128221;</div><h4>田野调查法</h4><p>深入非遗项目发源地，通过实地观察、参与式体验等方式获取第一手资料。</p></div>
+<div class="mth f f-d2"><div class="ic">&#128172;</div><h4>深度访谈法</h4><p>与非遗传承人、手工艺者展开半结构化访谈，收集口述史料。</p></div>
+<div class="mth f f-d3"><div class="ic">&#128202;</div><h4>文献分析法</h4><p>系统梳理地方志、学术论文等文献，为田野调查提供理论基础。</p></div>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Destinations</span><h2>更多目的地</h2><p>我们的足迹还将继续延伸</p></div>
+<div class="spg">
+<div class="spc f f-d1"><div class="si2" style="background-image:url('images/suzhou_600x400.jpg')"><span class="tg">苏州</span></div><div class="sb2"><h4>苏绣与园林文化</h4><p>计划调研苏州刺绣技艺与古典园林营造技艺。</p></div></div>
+<div class="spc f f-d2"><div class="si2" style="background-image:url('images/luoyang_600x400.jpg')"><span class="tg">洛阳</span></div><div class="sb2"><h4>河洛文化探源</h4><p>计划探访洛阳唐三彩、河洛大鼓等非遗项目。</p></div></div>
+<div class="spc f f-d3"><div class="si2" style="background-image:url('images/chengdu_600x400.jpg')"><span class="tg">成都</span></div><div class="sb2"><h4>蜀地非遗寻踪</h4><p>计划调研蜀锦织造、川剧变脸等巴蜀文化。</p></div></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="ct">
+<div class="fg">
+<div class="fb"><div class="fi">行</div><h3>行者无疆实践团</h3><p>以青春之足丈量华夏文脉，用青年视角记录非遗之美。我们一直在路上。</p></div>
+<div class="fc"><h4>导航</h4><a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a><a href="heritage.html">非遗</a><a href="results.html">成果</a><a href="contact.html">联系</a></div>
+<div class="fc"><h4>关注</h4><a>公众号：行者无疆实践团</a><a href="https://www.douyin.com/user/MS4wLjABAAAAfz5E1SatzunHGUvZ6Jbq5eg6WQTAG9EWiZdkhNYF-ga8Dtf8hMtG9Nzenn-le8iZ" target="_blank" rel="noopener">抖音官方号</a><a href="https://space.bilibili.com/383560973" target="_blank" rel="noopener">B站空间</a></div>
+</div>
+<div class="ft"><span>&copy; 2025-2026 行者无疆实践团</span><span><a href="#">皖ICP备 2025XXXXXXXX 号</a></span></div>
+</div>
+</footer>
+
+<button id="bt">&#8593;</button>
+
+<script>
+(function(){
+'use strict';
+document.getElementById('bt').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('scroll',function(){document.getElementById('bt').classList.toggle('s',window.scrollY>500)});
+var nb=document.getElementById('nb');window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>60)});
+var h=document.getElementById('hm'),n=document.getElementById('nl');
+if(h){h.addEventListener('click',function(){h.classList.toggle('active');n.classList.toggle('open')});
+n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){h.classList.remove('active');n.classList.remove('open')})})}
+var fe=document.querySelectorAll('.f');
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});fe.forEach(function(el){o.observe(el)})}
+else fe.forEach(function(el){el.classList.add('s')});
+
+fetch('/api/practice').then(function(r){return r.json()}).then(function(d){
+if(!d||!d.locations)return;
+/* 动态渲染实践地点 */
+var pg=document.getElementById('pg');if(pg){pg.innerHTML='';
+d.locations.forEach(function(l,i){
+var a=document.createElement('a');a.className='pc f f-d'+(i%4+1);a.href=l.page||(l.id+'.html');
+a.innerHTML='<div class="pi" style="background-image:url('+(l.image||'images/placeholder.jpg')+')"><span class="tag">'+l.name+'</span><div class="ov"></div></div><div class="bd"><h3>'+l.title+'</h3><div class="meta"><span>&#128197; '+(l.date||'').replace('年','.').replace('月','')+'</span><span>&#128205; '+l.location+'</span></div><p>'+(l.desc||'')+'</p></div>';
+pg.appendChild(a)});
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});pg.querySelectorAll('.f').forEach(function(el){o.observe(el)})}}
+/* 统计 */
+var si=document.querySelectorAll('#sg .si');
+d.stats.forEach(function(s,i){if(si[i]){si[i].querySelector('.num').innerHTML=s.num;si[i].querySelector('.lb').textContent=s.label}});
+/* 方法 */
+var mg=document.querySelector('.mthg');if(mg&&d.methods){mg.innerHTML='';
+d.methods.forEach(function(m,i){
+var c=document.createElement('div');c.className='mth f f-d'+(i+1);
+c.innerHTML='<div class="ic">&#128221;</div><h4>'+m.title+'</h4><p>'+(m.desc||'')+'</p>';mg.appendChild(c)});
+if('IntersectionObserver'in window){var o2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o2.unobserve(e.target)}})},{threshold:0.12});mg.querySelectorAll('.f').forEach(function(el){o2.observe(el)})}}
+/* 更多目的地 */
+var sg=document.querySelector('.spg');if(sg&&d.spots){sg.innerHTML='';
+d.spots.forEach(function(s,i){
+var c=document.createElement('div');c.className='spc f f-d'+(i%3+1);
+c.innerHTML='<div class="si2" style="background-image:url('+(s.image||'images/placeholder.jpg')+')"><span class="tg">'+s.name+'</span></div><div class="sb2"><h4>'+s.title+'</h4><p>'+(s.desc||'')+'</p></div>';sg.appendChild(c)});
+if('IntersectionObserver'in window){var o3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o3.unobserve(e.target)}})},{threshold:0.12});sg.querySelectorAll('.f').forEach(function(el){o3.observe(el)})}}
+}).catch(function(){});
+})();
+</script></body></html>

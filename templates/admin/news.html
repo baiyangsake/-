@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% set active = 'news' %}
+{% block page_title %}编辑 — 最新动态{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('admin_news') }}">
+<div class="card">
+    <h3>新闻列表</h3>
+    {% for n in news %}
+    <div style="background:#faf7f2;border-radius:8px;padding:20px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h4 style="font-size:14px;letter-spacing:1px;color:#666;">条目 {{ loop.index0 + 1 }}</h4>
+            <a href="{{ url_for('admin_news_delete', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除此条目？')">删除</a>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>日期</label><input name="news_date_{{ loop.index0 }}" value="{{ n.date }}"></div>
+            <div class="form-group"><label>标题</label><input name="news_title_{{ loop.index0 }}" value="{{ n.title }}"></div>
+        </div>
+        <div class="form-group"><label>描述</label><textarea name="news_desc_{{ loop.index0 }}" rows="2">{{ n.desc }}</textarea></div>
+        <div class="form-group"><label>图片 <span style="font-weight:400;color:#999;">(推荐 600×400)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="news_image_{{ loop.index0 }}" value="{{ n.image }}" id="news_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'news_img_{{ loop.index0 }}')" style="display:none" id="news_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('news_file_{{ loop.index0 }}').click()">选择</button></div></div>
+    </div>
+    {% endfor %}
+    <div style="border-top:1px solid #e5e0da;padding-top:16px;margin-top:16px;">
+        <p style="font-size:13px;color:#999490;margin-bottom:8px;">添加新条目（可选）</p>
+        <div class="form-row">
+            <div class="form-group"><input name="new_date" placeholder="日期"></div>
+            <div class="form-group"><input name="new_title" placeholder="标题"></div>
+        </div>
+        <div class="form-group"><textarea name="new_desc" placeholder="描述" rows="2"></textarea></div>
+        <div class="form-group"><input name="new_image" placeholder="图片链接"></div>
+    </div>
+</div>
+
+<div style="display:flex;gap:12px;margin-top:24px;">
+    <button type="submit" class="btn btn-primary">保存更改</button>
+</div>
+</form>
+{% endblock %}

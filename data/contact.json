@@ -1,0 +1,15 @@
+{
+  "team_name": "行者无疆实践团",
+  "email": "3026644828@qq.com",
+  "phone": "0559-1234567",
+  "address": "辽宁省盘锦市大洼区辽东湾新区大工路2号",
+  "wechat_name": "行者无疆实践团",
+  "douyin_url": "https://www.douyin.com/user/MS4wLjABAAAAfz5E1SatzunHGUvZ6Jbq5eg6WQTAG9EWiZdkhNYF-ga8Dtf8hMtG9Nzenn-le8iZ",
+  "bilibili_url": "https://space.bilibili.com/383560973",
+  "faq": [
+    {"question": "如何加入行者无疆实践团？", "answer": "我们每年春秋两季面向全校招新，欢迎对非遗文化感兴趣的各专业同学加入。请关注我们的公众号或邮箱获取最新招新信息。"},
+    {"question": "团队主要开展哪些类型的活动？", "answer": "主要开展非遗田野调研、传承人访谈、影像记录、文创设计、文化展览、非遗进校园等活动。"},
+    {"question": "非相关专业的学生可以加入吗？", "answer": "当然可以！非遗调研需要跨学科视角，无论是文史哲还是理工科，都能在这里找到施展才华的空间。"},
+    {"question": "团队有固定的活动时间和地点吗？", "answer": "团队每周举办一次例会或分享会，地点在校团委活动室。寒暑假期间集中开展实地调研。"}
+  ]
+}

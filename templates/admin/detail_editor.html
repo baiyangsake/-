@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+{% set active = 'practice' %}
+{% block page_title %}编辑详情页 — {{ page_id }}{% endblock %}
+{% block content %}
+<form method="post">
+<div class="card">
+    <h3>基本信息</h3>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        {% for pid, pdata in all_pages.items() %}
+        <a href="{{ url_for('admin_detail_editor', page_id=pid) }}" class="btn btn-sm {% if pid == page_id %}btn-primary{% else %}btn-secondary{% endif %}">{{ pdata.title }}</a>
+        {% endfor %}
+    </div>
+    <div class="form-row">
+        <div class="form-group"><label>标题</label><input name="title" value="{{ data.title }}"></div>
+        <div class="form-group"><label>副标题</label><input name="subtitle" value="{{ data.subtitle }}"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group"><label>日期范围</label><input name="dates" value="{{ data.dates }}"></div>
+        <div class="form-group"><label>地点</label><input name="location" value="{{ data.location }}"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group"><label>团队人数</label><input name="team_size" value="{{ data.team_size }}"></div>
+        <div class="form-group"><label>横幅图片 <span style="font-weight:400;color:#999;">(推荐 1600×600)</span></label><div style="display:flex;gap:8px;align-items:center;"><input name="banner" value="{{ data.banner }}" id="banner_img" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'banner_img')" style="display:none" id="banner_file"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('banner_file').click()">选择图片</button></div></div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>行程概览（3 项）</h3>
+    {% for i in range(3) %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div class="form-group"><label>标题</label><input name="ov_title_{{ i }}" value="{{ data.overview[i].title }}"></div>
+        <div class="form-group"><label>描述</label><textarea name="ov_desc_{{ i }}" rows="2">{{ data.overview[i].desc }}</textarea></div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h3>每日记录</h3>
+    {% if data.days %}
+    {% for d in data.days %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:14px;border-left:3px solid var(--a);">
+        <div class="form-row">
+            <div class="form-group"><label>编号</label><input name="day_badge_{{ loop.index0 }}" value="{{ d.day }}"></div>
+            <div class="form-group"><label>日期</label><input name="day_date_{{ loop.index0 }}" value="{{ d.date }}"></div>
+            <div class="form-group"><label>标签</label><input name="day_tag_{{ loop.index0 }}" value="{{ d.tag }}"></div>
+        </div>
+        <div class="form-group"><label>标题</label><input name="day_title_{{ loop.index0 }}" value="{{ d.title }}"></div>
+        {% for j in range(d.contents|length) %}
+        <div class="form-group"><label>段落 {{ j+1 }}</label><textarea name="day_content_{{ loop.index0 }}_{{ j }}" rows="2">{{ d.contents[j] }}</textarea></div>
+        {% endfor %}
+        <div class="form-row">
+            <div class="form-group"><label>图片 1 <span style="font-weight:400;color:#999;">(推荐 600×400)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="day_image_{{ loop.index0 }}_0" value="{{ d.images[0] if d.images|length > 0 else '' }}" id="di_{{ loop.index0 }}_0" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'di_{{ loop.index0 }}_0')" style="display:none" id="dif_{{ loop.index0 }}_0"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('dif_{{ loop.index0 }}_0').click()">选择</button></div></div>
+            <div class="form-group"><label>图片 2 <span style="font-weight:400;color:#999;">(推荐 600×400)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="day_image_{{ loop.index0 }}_1" value="{{ d.images[1] if d.images|length > 1 else '' }}" id="di_{{ loop.index0 }}_1" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'di_{{ loop.index0 }}_1')" style="display:none" id="dif_{{ loop.index0 }}_1"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('dif_{{ loop.index0 }}_1').click()">选择</button></div></div>
+            <div class="form-group"><label>图片 3 <span style="font-weight:400;color:#999;">(推荐 600×400)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="day_image_{{ loop.index0 }}_2" value="{{ d.images[2] if d.images|length > 2 else '' }}" id="di_{{ loop.index0 }}_2" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'di_{{ loop.index0 }}_2')" style="display:none" id="dif_{{ loop.index0 }}_2"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('dif_{{ loop.index0 }}_2').click()">选择</button></div></div>
+        </div>
+        <div class="form-group"><label>笔记高亮（选填）</label><input name="day_highlight_{{ loop.index0 }}" value="{{ d.highlight }}"></div>
+        <div class="form-row">
+            <div class="form-group"><label>公众号文章标题</label><input name="day_article_title_{{ loop.index0 }}" value="{{ d.article_title }}"></div>
+            <div class="form-group"><label>公众号文章链接</label><input name="day_article_url_{{ loop.index0 }}" value="{{ d.article_url }}"></div>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p style="color:#999;font-size:13px;">暂无每日记录数据。</p>
+    {% endif %}
+</div>
+
+<div style="display:flex;gap:12px;margin-top:24px;">
+    <button type="submit" class="btn btn-primary">保存更改</button>
+    <a href="{{ url_for('admin_practice') }}" class="btn btn-secondary">返回实践管理</a>
+</div>
+</form>
+{% endblock %}

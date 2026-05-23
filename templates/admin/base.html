@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}管理后台{% endblock %} | 行者无疆实践团</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f0ebe6;color:#2c2c2e;min-height:100vh;display:flex}
+        a{text-decoration:none;color:inherit}
+        .sidebar{width:220px;background:#1c1c1e;color:#f0ece6;min-height:100vh;padding:24px 0;flex-shrink:0;position:fixed;left:0;top:0;bottom:0;overflow-y:auto}
+        .sidebar .logo{text-align:center;padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:16px}
+        .sidebar .logo h2{font-size:18px;letter-spacing:3px;font-weight:400}
+        .sidebar .logo p{font-size:11px;color:#999490;letter-spacing:1px;margin-top:4px}
+        .sidebar nav a{display:flex;align-items:center;gap:10px;padding:12px 24px;color:#999490;font-size:14px;transition:all 0.2s;letter-spacing:1px}
+        .sidebar nav a:hover{color:#f0ece6;background:rgba(255,255,255,0.04)}
+        .sidebar nav a.active{color:#b8452a;background:rgba(184,69,42,0.08);border-right:3px solid #b8452a}
+        .sidebar nav a .icon{width:20px;text-align:center}
+        .main{margin-left:220px;flex:1;padding:30px 40px;max-width:calc(100vw - 220px)}
+        .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid #e5e0da}
+        .topbar h1{font-size:22px;font-weight:400;letter-spacing:2px}
+        .topbar .user-info{font-size:13px;color:#999490;display:flex;align-items:center;gap:16px}
+        .topbar .user-info a{padding:6px 16px;border:1px solid #e5e0da;border-radius:6px;font-size:12px;color:#666;transition:all 0.2s}
+        .topbar .user-info a:hover{background:#b8452a;color:#fff;border-color:#b8452a}
+        .card{background:#fff;border-radius:10px;padding:28px 32px;margin-bottom:24px;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+        .card h3{font-size:17px;letter-spacing:1px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #f0ebe6}
+        .form-group{margin-bottom:18px}
+        .form-group label{display:block;font-size:13px;color:#666;margin-bottom:6px;letter-spacing:1px}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border:1px solid #e5e0da;border-radius:6px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;background:#faf7f2}
+        .form-group input:focus,.form-group textarea:focus{border-color:#b8452a}
+        .form-group textarea{min-height:100px;resize:vertical;line-height:1.7}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 28px;border:none;border-radius:6px;font-size:14px;cursor:pointer;transition:all 0.2s;font-family:inherit;letter-spacing:1px}
+        .btn-primary{background:#b8452a;color:#fff}
+        .btn-primary:hover{background:#9a3720;transform:translateY(-1px)}
+        .btn-secondary{background:#e5e0da;color:#2c2c2e}
+        .btn-secondary:hover{background:#d5d0ca}
+        .btn-danger{background:#c0392b;color:#fff}
+        .btn-danger:hover{background:#a93226}
+        .btn-sm{padding:6px 16px;font-size:12px}
+        .msg{background:#3a7a5a;color:#fff;padding:12px 20px;border-radius:6px;margin-bottom:20px;font-size:14px;display:flex;align-items:center;gap:8px}
+        .msg.error{background:#c0392b}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+        .stat-card{background:#fff;border-radius:10px;padding:20px 24px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+        .stat-card .num{font-size:28px;color:#b8452a;font-family:'STKaiti','KaiTi',serif;letter-spacing:2px}
+        .stat-card .label{font-size:12px;color:#999490;letter-spacing:1px;margin-top:4px}
+        .item-card{background:#faf7f2;border-radius:8px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+        .item-card .info h4{font-size:15px;letter-spacing:1px}
+        .item-card .info p{font-size:12px;color:#999490;margin-top:2px}
+        .item-card .actions{display:flex;gap:8px}
+        .inline-form{display:inline}
+        .empty{text-align:center;padding:40px;color:#999490;font-size:14px}
+        .login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1c1c1e,#2c2c30)}
+        .login-box{background:#fff;border-radius:12px;padding:48px 40px;width:400px;max-width:90vw;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+        .login-box .logo{text-align:center;margin-bottom:32px}
+        .login-box .logo .icon{width:56px;height:56px;border:2px solid #b8452a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#b8452a;margin:0 auto 12px}
+        .login-box .logo h2{font-size:20px;letter-spacing:3px;font-weight:400}
+        .login-box .logo p{font-size:12px;color:#999490;letter-spacing:2px;margin-top:4px}
+        .login-box .btn-primary{width:100%;justify-content:center;padding:12px}
+        .login-box .form-group{margin-bottom:20px}
+                @media(max-width:768px){
+            .sidebar{width:60px}.sidebar .logo h2,.sidebar .logo p,.sidebar nav a span{display:none}.sidebar nav a{justify-content:center;padding:14px}
+            .main{margin-left:60px;padding:20px;max-width:calc(100vw - 60px)}
+            .form-row{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}
+            .topbar{flex-direction:column;align-items:flex-start;gap:12px}
+        }
+    </style>
+</head>
+<body>
+{% if not hide_sidebar %}
+<div class="sidebar">
+    <div class="logo">
+        <h2>行者无疆</h2>
+        <p>管理后台</p>
+    </div>
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}" class="{% if active == 'dashboard' %}active{% endif %}"><span class="icon">&#9632;</span><span>控制台</span></a>
+        <a href="{{ url_for('admin_team') }}" class="{% if active == 'team' %}active{% endif %}"><span class="icon">&#9679;</span><span>团队介绍</span></a>
+        <a href="{{ url_for('admin_practice') }}" class="{% if active == 'practice' %}active{% endif %}"><span class="icon">&#9679;</span><span>实践活动</span></a>
+        <a href="{{ url_for('admin_heritage') }}" class="{% if active == 'heritage' %}active{% endif %}"><span class="icon">&#9679;</span><span>非遗调研</span></a>
+        <a href="{{ url_for('admin_results') }}" class="{% if active == 'results' %}active{% endif %}"><span class="icon">&#9679;</span><span>成果展示</span></a>
+        <a href="{{ url_for('admin_contact') }}" class="{% if active == 'contact' %}active{% endif %}"><span class="icon">&#9679;</span><span>联系我们</span></a>
+        <a href="{{ url_for('admin_news') }}" class="{% if active == 'news' %}active{% endif %}"><span class="icon">&#9679;</span><span>最新动态</span></a>
+        <a href="{{ url_for('admin_wechat') }}" class="{% if active == 'wechat' %}active{% endif %}"><span class="icon">&#9679;</span><span>公众号文章</span></a>
+        <a href="{{ url_for('admin_upload') }}" class="{% if active == 'upload' %}active{% endif %}"><span class="icon">&#9652;</span><span>上传图片</span></a>
+        <a href="{{ url_for('admin_backup') }}" class="{% if active == 'backup' %}active{% endif %}" style="margin-top:8px;"><span class="icon">&#128190;</span><span>备份与回档</span></a>
+        <a href="{{ url_for('admin_logout') }}" style="margin-top:8px;border-top:1px solid rgba(255,255,255,0.06);padding-top:20px;color:#666"><span class="icon">&#8601;</span><span>退出登录</span></a>
+    </nav>
+</div>
+<div class="main">
+    <div class="topbar">
+        <h1>{% block page_title %}控制台{% endblock %}</h1>
+        <div class="user-info">
+            <span>管理员</span>
+            <a href="{{ url_for('index') }}" target="_blank">查看网站</a>
+            <a href="{{ url_for('admin_logout') }}">退出</a>
+        </div>
+    </div>
+    {% if msg %}
+    <div class="msg {% if msg_type == 'error' %}error{% endif %}">{{ msg | safe }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</div>
+{% else %}
+{% block login_content %}{% endblock %}
+{% endif %}
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  // 折叠子条目
+  document.querySelectorAll('.card > div > div[style*="background:#faf7f2"], .card > div[style*="background:#faf7f2"]').forEach(function(item){
+    var header=item.querySelector('[style*="justify-content"]')||item.querySelector('h4')||item.querySelector('.item-card .info')||item.querySelector('strong');
+    if(!header||!header.textContent.trim()){
+      var fl=item.querySelector('label');
+      if(fl){
+        header=document.createElement('div');
+        header.style.display='flex';header.style.alignItems='center';header.style.gap='8px';
+        header.style.padding='4px 0';header.style.fontSize='13px';header.style.color='#666';
+        var inputs=item.querySelectorAll('input');
+        var txt='';
+        inputs.forEach(function(inp,i){if(i<2&&inp.value)txt+=(txt?' · ':'')+inp.value});
+        header.textContent=txt||'条目';
+        item.insertBefore(header,item.firstChild);
+      }
+    }
+    if(!header||!header.textContent.trim())return;
+    var kids=[].slice.call(item.children);
+    if(kids.length<=2)return;
+    var body=document.createElement('div');body.style.display='none';
+    var afterHeader=false;
+    kids.forEach(function(k){
+      if(k===header||k===header.parentElement){afterHeader=true;return;}
+      if(!afterHeader)return;
+      if(k.tagName==='A'&&k.className.indexOf('btn-danger')!==-1){header.appendChild(k);return;}
+      body.appendChild(k);
+    });
+    if(body.children.length===0)return;
+    item.appendChild(body);
+    header.style.cursor='pointer';header.style.userSelect='none';
+    var arrow2=document.createElement('span');
+    arrow2.textContent='▶ ';arrow2.style.fontSize='10px';arrow2.style.color='#999';
+    arrow2.style.marginRight='4px';arrow2.style.display='inline-block';arrow2.style.transition='transform 0.2s';
+    header.insertBefore(arrow2,header.firstChild);
+    var btn2=document.createElement('button');
+    btn2.type='button';btn2.className='btn btn-secondary btn-sm';
+    btn2.textContent='展开';btn2.style.fontSize='10px';btn2.style.padding='2px 8px';btn2.style.marginLeft='8px';
+    header.appendChild(btn2);
+    // 排序按钮（在所有条目上添加，key 稍后在卡片折叠阶段更新）
+    var btnUp=document.createElement('button');
+    btnUp.type='button';btnUp.textContent='▲';btnUp.style.cssText='font-size:10px;padding:1px 6px;margin-left:4px;background:#e5e0da;border:none;border-radius:4px;cursor:pointer;color:#333;line-height:1.2';
+    btnUp.setAttribute('data-sort-btn','-1');
+    header.appendChild(btnUp);
+    var btnDn=document.createElement('button');
+    btnDn.type='button';btnDn.textContent='▼';btnDn.style.cssText='font-size:10px;padding:1px 6px;margin-left:2px;background:#e5e0da;border:none;border-radius:4px;cursor:pointer;color:#333;line-height:1.2';
+    btnDn.setAttribute('data-sort-btn','1');
+    header.appendChild(btnDn);
+    function toggle2(){
+      if(body.style.display==='none'){body.style.display='';arrow2.textContent='▼ ';btn2.textContent='收起';}
+      else{body.style.display='none';arrow2.textContent='▶ ';btn2.textContent='展开';}
+    }
+    header.onclick=function(e){if(e.target.tagName!=='A'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA')toggle2();};
+    btn2.onclick=function(e){e.stopPropagation();toggle2()};
+  });
+  // 折叠大类
+  document.querySelectorAll('.card').forEach(function(card){
+    var h3=card.querySelector('h3');
+    if(!h3||!h3.textContent)return;
+    var t=h3.textContent.trim();
+    if(t==='备份说明'||t==='备份列表'||t==='控制台'||t==='')return;
+    var kids=[].slice.call(card.children);
+    if(kids.length<=1)return;
+    var arrow=document.createElement('span');
+    arrow.textContent='▶ ';arrow.style.fontSize='11px';arrow.style.color='#999';arrow.style.cursor='pointer';
+    arrow.style.display='inline-block';arrow.style.marginRight='4px';arrow.style.transition='transform 0.2s';
+    h3.style.cursor='pointer';h3.style.userSelect='none';h3.style.marginBottom='0';
+    h3.style.display='flex';h3.style.alignItems='center';h3.insertBefore(arrow,h3.firstChild);
+    var expBtn=document.createElement('button');
+    expBtn.type='button';expBtn.className='btn btn-secondary btn-sm';expBtn.textContent='展开';expBtn.style.fontSize='11px';expBtn.style.marginLeft='auto';expBtn.style.flexShrink='0';
+    h3.appendChild(expBtn);
+    var contentDiv=document.createElement('div');contentDiv.style.display='none';
+    var next=h3.nextElementSibling;
+    while(next){var n=next;next=n.nextElementSibling;if(n!==expBtn)contentDiv.appendChild(n)}
+    card.appendChild(contentDiv);
+    function toggle(){
+      if(contentDiv.style.display==='none'){contentDiv.style.display='';arrow.textContent='▼ ';expBtn.textContent='收起';}
+      else{contentDiv.style.display='none';arrow.textContent='▶ ';expBtn.textContent='展开';}
+    }
+    h3.onclick=function(e){if(e.target.tagName!=='A'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA')toggle();};
+    expBtn.onclick=function(e){e.stopPropagation();toggle()};
+  });
+  // 上移/下移排序（在折叠之后执行）
+  var keyMap={发展历程:'timeline',团队成员:'members',实践活动:'practice',非遗类别:'heritage',传承人语录:'quotes',更多非遗项目:'extra',获奖荣誉:'awards',媒体报道:'media',实践照片:'photos',文创作品:'works',调研报告:'reports',最新动态:'news',公众号文章:'wechat'};
+  document.querySelectorAll('.card').forEach(function(card){
+    var h3=card.querySelector('h3');if(!h3)return;
+    var key=keyMap[h3.textContent.trim()];if(!key)return;
+    var cont=null;
+    // 条目可能在 card 的直接子元素中，也可能在折叠内容区中
+    var check=function(parent){
+      var hasItems=false;
+      for(var ci=0;ci<parent.children.length;ci++){
+        var ch=parent.children[ci];if(ch.tagName!=='DIV')continue;
+        var s=ch.getAttribute('style')||'';var cl=' '+ch.className+' ';
+        if(s.indexOf('background')>=0||cl.indexOf(' item-card ')>=0)hasItems=true;
+      }
+      return hasItems?parent:null;
+    };
+    cont=check(card);
+    if(!cont&&card.lastElementChild&&card.lastElementChild.tagName==='DIV')cont=check(card.lastElementChild);
+    if(!cont)return;
+    // 收集条目
+    var kids=[];
+    for(var ci=0;ci<cont.children.length;ci++){
+      var ch=cont.children[ci];if(ch.tagName!=='DIV')continue;
+      var s=ch.getAttribute('style')||'';var cl=' '+ch.className+' ';
+      if(s.indexOf('background')>=0||cl.indexOf(' item-card ')>=0)kids.push(ch);
+    }
+    if(kids.length<2)return;
+    // 给每个条目加 data-sort-key 和隐藏顺序字段
+    for(var ki=0;ki<kids.length;ki++){
+      kids[ki].setAttribute('data-sort-key',key);
+      var hf=document.createElement('input');
+      hf.type='hidden';hf.name=key+'_order_'+ki;hf.value=ki;
+      hf.setAttribute('data-order-key',key);kids[ki].appendChild(hf);
+    }
+  });
+});
+// 直接为每个排序按钮绑定点击事件（完全绕开事件委托）
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('[data-sort-btn]').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var dir=parseInt(this.getAttribute('data-sort-btn'));
+      // 找到包含 data-sort-key 的父级条目
+      var item=this.parentElement;
+      while(item&&item!==document){
+        if(item.getAttribute('data-sort-key'))break;
+        if(item.className&&item.className.indexOf('item-card')>=0)break;
+        if(item.getAttribute('style')&&item.getAttribute('style').indexOf('faf7f2')>=0)break;
+        item=item.parentElement;
+      }
+      if(!item||item===document)return;
+      var p=item.parentNode;
+      if(dir<0){var prev=item.previousElementSibling;while(prev&&prev.tagName!=='DIV')prev=prev.previousElementSibling;if(!prev)return;p.insertBefore(item,prev)}
+      else{var nxt=item.nextElementSibling;while(nxt&&nxt.tagName!=='DIV')nxt=nxt.nextElementSibling;if(!nxt)return;p.insertBefore(nxt,item)}
+      // 按 DOM 顺序重命名所有字段 + 更新删除链接
+      var idx=0;
+      for(var ri=0;ri<p.children.length;ri++){
+        var ch=p.children[ri];if(ch.tagName!=='DIV')continue;
+        var s=ch.getAttribute('style')||'';var cl=' '+ch.className+' ';
+        if(s.indexOf('background')<0&&cl.indexOf(' item-card ')<0)continue;
+        ch.querySelectorAll('input,textarea,select').forEach(function(f){
+          if(!f.name)return;
+          f.name=f.name.replace(/_\d+/,'_'+idx);
+          f.setAttribute('name',f.name);
+        });
+        ch.querySelectorAll('a.btn-danger').forEach(function(a){
+          a.href=a.href.replace(/\/\d+$/,'/'+idx);
+        });
+        idx++;
+      }
+    });
+  });
+});
+
+function uploadImg(fi, tid) {
+    var f = fi.files[0];
+    if (!f) return;
+    var fd = new FormData();
+    fd.append('file', f);
+    fetch('/admin/upload/ajax', {method:'POST', body:fd})
+    .then(function(r){return r.json()})
+    .then(function(d){
+        if(d.path) document.getElementById(tid).value = d.path;
+        else alert('上传失败');
+    }).catch(function(e){alert('上传出错');});
+}
+</script>
+</body>
+</html>

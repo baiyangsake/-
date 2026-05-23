@@ -1,0 +1,99 @@
+{% extends "admin/base.html" %}
+{% set active = 'results' %}
+{% block page_title %}编辑 — 成果展示{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('admin_results') }}">
+<div class="card">
+    <h3>成果数据</h3>
+    <div class="form-row">
+    {% for i in range(6) %}
+    <div class="form-group"><label>{{ data.stats[i].label }}</label><input name="stat_num_{{ i }}" value="{{ data.stats[i].num }}"></div>
+    {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h3>获奖荣誉</h3>
+    {% for a in data.awards %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:13px;color:#666;">{{ a.title }}</strong>
+            <a href="{{ url_for('admin_results_delete_award', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除 {{ a.title }}？')">删除</a>
+        </div>
+        <div class="form-group"><label>奖项名称</label><input name="award_title_{{ loop.index0 }}" value="{{ a.title }}"></div>
+        <div class="form-row">
+            <div class="form-group"><label>来源/时间</label><input name="award_from_{{ loop.index0 }}" value="{{ a.from }}"></div>
+        </div>
+        <div class="form-group"><label>描述</label><textarea name="award_desc_{{ loop.index0 }}" rows="2">{{ a.desc }}</textarea></div>
+<div class="form-group"><label>奖状图片</label><div style="display:flex;gap:6px;align-items:center;"><input name="award_photo_{{ loop.index0 }}" value="{{ a.get('photo', '') }}" id="aw_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'aw_img_{{ loop.index0 }}')" style="display:none" id="aw_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('aw_file_{{ loop.index0 }}').click()">选择</button></div></div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_results_add_award') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加获奖</a>
+</div>
+
+<div class="card">
+    <h3>媒体报道</h3>
+    {% for m in data.media %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:13px;color:#666;">报道 {{ loop.index0+1 }}</strong>
+            <a href="{{ url_for('admin_results_delete_media', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除该报道？')">删除</a>
+        </div>
+        <div class="form-group"><label>标题</label><input name="media_title_{{ loop.index0 }}" value="{{ m.title }}"></div>
+        <div class="form-group"><label>描述</label><textarea name="media_desc_{{ loop.index0 }}" rows="2">{{ m.desc }}</textarea></div>
+        <div class="form-group"><label>来源</label><input name="media_source_{{ loop.index0 }}" value="{{ m.source }}"></div>
+<div class="form-group"><label>链接 URL</label><input name="media_url_{{ loop.index0 }}" value="{{ m.get('url', '') }}" placeholder="https://..."></div>
+<div class="form-group"><label>配图</label><div style="display:flex;gap:6px;align-items:center;"><input name="media_image_{{ loop.index0 }}" value="{{ m.get('image', '') }}" id="md_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'md_img_{{ loop.index0 }}')" style="display:none" id="md_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('md_file_{{ loop.index0 }}').click()">选择</button></div></div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_results_add_media') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加报道</a>
+</div>
+
+
+<div class="card">
+    <h3>实践照片</h3>
+    {% set photos = data.galleries.photos if data.galleries and data.galleries.photos else [] %}
+    {% for p in photos %}
+    <div style="background:#faf7f2;border-radius:8px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
+        <div style="flex:1;">
+            <div class="form-group" style="margin-bottom:6px;"><label>图片路径</label><div style="display:flex;gap:6px;"><input name="photo_src_{{ loop.index0 }}" value="{{ p.src }}" id="ph_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'ph_img_{{ loop.index0 }}')" style="display:none" id="ph_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('ph_file_{{ loop.index0 }}').click()">选择</button></div></div>
+            <div class="form-group" style="margin-bottom:0;"><label>标签</label><input name="photo_label_{{ loop.index0 }}" value="{{ p.label }}"></div>
+        </div>
+        <a href="{{ url_for('admin_results_delete_photo', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除此照片？')">删除</a>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_results_add_photo') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加照片</a>
+</div>
+
+<div class="card">
+    <h3>文创作品</h3>
+    {% set works = data.galleries.works if data.galleries and data.galleries.works else [] %}
+    {% for w in works %}
+    <div style="background:#faf7f2;border-radius:8px;padding:12px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="flex:1;">
+            <div class="form-row">
+                <div class="form-group"><label>标题</label><input name="work_title_{{ loop.index0 }}" value="{{ w.title }}"></div>
+                <div class="form-group"><label>链接 URL</label><input name="work_url_{{ loop.index0 }}" value="{{ w.get('url', '') }}" placeholder="https://..."></div>
+            </div>
+            <div class="form-group"><label>描述</label><input name="work_desc_{{ loop.index0 }}" value="{{ w.desc }}"></div>
+            <div class="form-group"><label>图片</label><div style="display:flex;gap:6px;"><input name="work_image_{{ loop.index0 }}" value="{{ w.get('image', '') }}" id="wk_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'wk_img_{{ loop.index0 }}')" style="display:none" id="wk_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('wk_file_{{ loop.index0 }}').click()">选择</button></div></div>
+            </div>
+            <a href="{{ url_for('admin_results_delete_work', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除此文创？')">删除</a>
+        </div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_results_add_work') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加文创</a>
+</div>
+
+<div class="card">
+    <h3>B站视频 ID</h3>
+    <div class="form-group"><label>BV 号</label><input name="video_bvid" value="{{ data.galleries.video_bvid }}"></div>
+</div>
+
+<div style="display:flex;gap:12px;margin-top:24px;">
+    <a href="{{ url_for('admin_edit_page', filename='templates/report_view.html') }}" class="btn btn-secondary btn-sm" target="_blank">&#9998; 编辑报告详情页模板</a>
+    <button type="submit" class="btn btn-primary">保存更改</button>
+</div>
+</form>
+{% endblock %}

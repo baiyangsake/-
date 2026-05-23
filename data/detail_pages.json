@@ -1,0 +1,456 @@
+{
+  "wannan": {
+    "title": "徽州文化调研",
+    "subtitle": "安徽 · 黄山 · 泾县 & 歙县",
+    "dates": "2025.07.15 — 07.21",
+    "location": "安徽 · 黄山",
+    "team_size": "6 人",
+    "banner": "images/wannan-banner_1600x600.jpg",
+    "overview": [
+      {
+        "icon": "&#128220;",
+        "title": "调研主题",
+        "desc": "聚焦宣纸、徽墨、歙砚、宣笔四大文房技艺。"
+      },
+      {
+        "icon": "&#128101;",
+        "title": "走访人物",
+        "desc": "访谈 8 位非遗传承人及手工艺人。"
+      },
+      {
+        "icon": "&#127912;",
+        "title": "调研成果",
+        "desc": "形成完整调研报告 1 份，拍摄影像资料 300 余张。"
+      }
+    ],
+    "days": [
+      {
+        "day": "D1",
+        "date": "07.15 周一",
+        "tag": "抵达",
+        "title": "抵达泾县，初探宣纸",
+        "contents": [
+          "从学校出发抵达泾县，前往中国宣纸文化园了解宣纸历史。",
+          "园区陈列从唐代至今的宣纸发展史料。"
+        ],
+        "images": [],
+        "highlight": "宣纸有\"千年寿纸\"之称，制作需经 108 道工序。"
+      },
+      {
+        "day": "D2",
+        "date": "07.16 周二",
+        "tag": "调研",
+        "title": "宣纸制作工坊探访",
+        "contents": [
+          "清晨前往泾县小岭村百年宣纸工坊，观摩宣纸制作全过程。",
+          "访谈工坊第三代传承人曹师傅。"
+        ],
+        "images": [
+          "images/xuan1_600x400.jpg",
+          "images/xuan2_600x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D3",
+        "date": "07.17 周三",
+        "tag": "调研",
+        "title": "赴歙县寻访徽墨",
+        "contents": [
+          "从泾县驱车前往歙县，参观徽墨博物馆，走访老胡开文墨厂。",
+          "徽墨制作中最难的是\"和料\"环节。"
+        ],
+        "images": [],
+        "highlight": "徽墨有\"落纸如漆，万载存真\"之誉。"
+      },
+      {
+        "day": "D4",
+        "date": "07.18 周四",
+        "tag": "调研",
+        "title": "歙砚雕刻技艺",
+        "contents": [
+          "上午前往砚雕工坊，观摩选石、设计到雕刻全过程。",
+          "歙砚雕刻讲究\"因石施艺\"，每一方砚台独一无二。"
+        ],
+        "images": [
+          "images/yan1_800x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D5",
+        "date": "07.19 周五",
+        "tag": "考察",
+        "title": "徽派建筑考察",
+        "contents": [
+          "前往宏村和西递两个世界文化遗产古村落，考察徽派建筑。"
+        ],
+        "images": [
+          "images/huizhou1_600x400.jpg",
+          "images/huizhou2_600x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D6",
+        "date": "07.20 周六",
+        "tag": "整理",
+        "title": "宣笔制作与整理",
+        "contents": [
+          "上午走访泾县宣笔作坊。下午整理调研资料。"
+        ],
+        "images": [],
+        "highlight": "文房四宝行业面临传承人老龄化困境。"
+      },
+      {
+        "day": "D7",
+        "date": "07.21 周日",
+        "tag": "返程",
+        "title": "返程与总结",
+        "contents": [
+          "上午与当地文化馆举办交流会，下午返程。"
+        ],
+        "images": [],
+        "highlight": ""
+      }
+    ]
+  },
+  "jingdezhen": {
+    "title": "千年瓷都考察",
+    "subtitle": "江西 · 景德镇",
+    "dates": "2025.08.10 — 08.14",
+    "location": "江西 · 景德镇",
+    "team_size": "5 人",
+    "banner": "images/jdz-banner_1600x600.jpg",
+    "overview": [
+      {
+        "icon": "&#127912;",
+        "title": "调研主题",
+        "desc": "聚焦景德镇手工制瓷技艺的传承与创新。"
+      },
+      {
+        "icon": "&#128101;",
+        "title": "走访人物",
+        "desc": "访谈 6 位陶瓷匠人与非遗传承人。"
+      },
+      {
+        "icon": "&#128214;",
+        "title": "调研成果",
+        "desc": "完成调研报告 1 份，采集影像资料 400 余张。"
+      }
+    ],
+    "days": [
+      {
+        "day": "D1",
+        "date": "08.10 周日",
+        "tag": "抵达",
+        "title": "抵达瓷都",
+        "contents": [
+          "抵达景德镇北站，前往中国陶瓷博物馆了解陶瓷发展脉络。",
+          "傍晚漫步陶溪川文创街区。"
+        ],
+        "images": [],
+        "highlight": ""
+      },
+      {
+        "day": "D2",
+        "date": "08.11 周一",
+        "tag": "调研",
+        "title": "古窑民俗博览区",
+        "contents": [
+          "全天在古窑民俗博览区调研，参观拉坯、画坯等工序。",
+          "老艺人说：做瓷器如做人，要耐得住寂寞。"
+        ],
+        "images": [
+          "images/jdz1_600x400.jpg",
+          "images/jdz2_600x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D3",
+        "date": "08.12 周二",
+        "tag": "体验",
+        "title": "青花瓷绘制体验",
+        "contents": [
+          "在传统工坊学习青花瓷绘制技法，体验\"分水\"技艺。",
+          "大家深刻体会到\"画坯容易画心难\"。"
+        ],
+        "images": [],
+        "highlight": "青花瓷绘制需要对笔触、力度有精准掌控。"
+      },
+      {
+        "day": "D4",
+        "date": "08.13 周三",
+        "tag": "调研",
+        "title": "陶瓷文创调研",
+        "contents": [
+          "上午走访雕塑瓷厂和乐天集市，采访年轻陶艺创业者。",
+          "下午参观景德镇陶瓷大学。"
+        ],
+        "images": [
+          "images/jdz3_800x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D5",
+        "date": "08.14 周四",
+        "tag": "返程",
+        "title": "总结返程",
+        "contents": [
+          "上午召开总结会，讨论陶瓷非遗传承经验。"
+        ],
+        "images": [],
+        "highlight": ""
+      }
+    ]
+  },
+  "wuzhen": {
+    "title": "水乡民俗记录",
+    "subtitle": "浙江 · 乌镇",
+    "dates": "2025.09.05 — 09.09",
+    "location": "浙江 · 乌镇",
+    "team_size": "5 人",
+    "banner": "images/wuzhen-banner_1600x600.jpg",
+    "overview": [
+      {
+        "icon": "&#127959;",
+        "title": "调研主题",
+        "desc": "聚焦蓝印花布印染技艺和乌镇香市民俗。"
+      },
+      {
+        "icon": "&#128101;",
+        "title": "走访人物",
+        "desc": "访谈 5 位非遗传承人及民俗专家。"
+      },
+      {
+        "icon": "&#128214;",
+        "title": "调研成果",
+        "desc": "完成调研报告 1 份，拍摄影像资料 350 余张。"
+      }
+    ],
+    "days": [
+      {
+        "day": "D1",
+        "date": "09.05 周五",
+        "tag": "抵达",
+        "title": "抵达乌镇",
+        "contents": [
+          "抵达桐乡站转公交到乌镇，入住西栅民宿。",
+          "傍晚乘摇橹船感受水乡风情。"
+        ],
+        "images": [],
+        "highlight": ""
+      },
+      {
+        "day": "D2",
+        "date": "09.06 周六",
+        "tag": "调研",
+        "title": "蓝印花布调研",
+        "contents": [
+          "在草木本色染坊调研蓝印花布印染技艺。",
+          "亲自体验刮浆和染色，感受传统工艺魅力。"
+        ],
+        "images": [
+          "images/lan1_600x400.jpg",
+          "images/lan2_600x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D3",
+        "date": "09.07 周日",
+        "tag": "调研",
+        "title": "乌镇香市记录",
+        "contents": [
+          "乌镇香市是国家级非遗。通过走访老人以口述史还原香市盛况。",
+          "与旅游公司文化顾问座谈。"
+        ],
+        "images": [],
+        "highlight": "乌镇经验可概括为\"三个平衡\"。"
+      },
+      {
+        "day": "D4",
+        "date": "09.08 周一",
+        "tag": "调研",
+        "title": "文创与古镇保护",
+        "contents": [
+          "走访多家文创店铺，蓝印花布被做成生活用品。",
+          "傍晚漫步东栅感受原生态水乡生活。"
+        ],
+        "images": [
+          "images/wuzhen2_800x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D5",
+        "date": "09.09 周二",
+        "tag": "返程",
+        "title": "总结返程",
+        "contents": [
+          "围绕\"古镇非遗活态保护\"展开讨论，下午返程。"
+        ],
+        "images": [],
+        "highlight": ""
+      }
+    ]
+  },
+  "qingdao": {
+    "title": "海滨非遗探访",
+    "subtitle": "山东 · 青岛",
+    "dates": "2025.10.13 — 10.17",
+    "location": "山东 · 青岛",
+    "team_size": "4 人",
+    "banner": "images/qd-banner_1600x600.jpg",
+    "overview": [
+      {
+        "icon": "&#127754;",
+        "title": "调研主题",
+        "desc": "聚焦胶东剪纸、即墨花边等传统手工艺。"
+      },
+      {
+        "icon": "&#128101;",
+        "title": "走访人物",
+        "desc": "访谈 6 位手工艺人和民俗专家。"
+      },
+      {
+        "icon": "&#128214;",
+        "title": "调研成果",
+        "desc": "完成调研报告 1 份，拍摄影像资料 300 余张。"
+      }
+    ],
+    "days": [
+      {
+        "day": "D1",
+        "date": "10.13 周一",
+        "tag": "抵达",
+        "title": "抵达青岛",
+        "contents": [
+          "抵达青岛站，前往青岛市非遗保护中心对接交流。"
+        ],
+        "images": [],
+        "highlight": ""
+      },
+      {
+        "day": "D2",
+        "date": "10.14 周二",
+        "tag": "调研",
+        "title": "胶东剪纸调研",
+        "contents": [
+          "拜访省级非遗传承人李桂英老师。",
+          "胶东剪纸以\"细线\"见长，线条纤细如丝。"
+        ],
+        "images": [
+          "images/papercut1_600x400.jpg",
+          "images/papercut2_600x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D3",
+        "date": "10.15 周三",
+        "tag": "调研",
+        "title": "即墨花边技艺",
+        "contents": [
+          "驱车前往即墨区调研即墨花边编织技艺。",
+          "刘阿姨展示传家宝手绘花边图案册。"
+        ],
+        "images": [],
+        "highlight": "即墨花边面临市场萎缩和技艺传承断层。"
+      },
+      {
+        "day": "D4",
+        "date": "10.16 周四",
+        "tag": "调研",
+        "title": "海洋民俗记录",
+        "contents": [
+          "前往青岛民俗博物馆了解渔民海神信仰。",
+          "重点调研\"祭海\"习俗。"
+        ],
+        "images": [
+          "images/qd-sea_800x400.jpg"
+        ],
+        "highlight": ""
+      },
+      {
+        "day": "D5",
+        "date": "10.17 周五",
+        "tag": "返程",
+        "title": "总结返程",
+        "contents": [
+          "青岛非遗呈现鲜明海洋文化特征，与内陆形成有趣对比。"
+        ],
+        "images": [],
+        "highlight": ""
+      }
+    ]
+  },
+  "location_1": {
+    "title": "新标题",
+    "subtitle": "新地点",
+    "dates": "2025年",
+    "location": "待定",
+    "team_size": "",
+    "banner": "images/placeholder.jpg",
+    "overview": [
+      {
+        "icon": "&#128220;",
+        "title": "调研主题",
+        "desc": "描述"
+      },
+      {
+        "icon": "&#128101;",
+        "title": "走访人物",
+        "desc": "描述"
+      },
+      {
+        "icon": "&#127912;",
+        "title": "调研成果",
+        "desc": "描述"
+      }
+    ],
+    "days": [
+      {
+        "day": "D2",
+        "date": "第2天",
+        "tag": "",
+        "title": "",
+        "contents": [
+          ""
+        ],
+        "images": [],
+        "highlight": "",
+        "article_title": "",
+        "article_url": ""
+      },
+      {
+        "day": "D1",
+        "date": "第1天",
+        "tag": "",
+        "title": "",
+        "contents": [
+          ""
+        ],
+        "images": [],
+        "highlight": "",
+        "article_title": "",
+        "article_url": ""
+      },
+      {
+        "day": "D3",
+        "date": "第3天",
+        "tag": "",
+        "title": "",
+        "contents": [
+          ""
+        ],
+        "images": [],
+        "highlight": "",
+        "article_title": "",
+        "article_url": ""
+      }
+    ]
+  }
+}

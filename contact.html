@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>联系 | 行者无疆实践团</title>
+<style>
+:root{--b:#0d0d0f;--b2:#1a1a1e;--w:#f8f6f2;--w2:#f0ece6;--a:#c4492c;--a2:#a83a20;--ag:#3d7a5a;--t:#1a1a1c;--tl:#e8e4de;--g:#d5d0ca;--g2:#8a8580;--sh:0 8px 32px rgba(0,0,0,0.08);--sh2:0 16px 48px rgba(0,0,0,0.14);--r:16px;--rs:8px;--tr:0.5s cubic-bezier(0.22,1,0.36,1);--fs:'Inter','PingFang SC','Microsoft YaHei',sans-serif;--fs2:'STKaiti','KaiTi','Noto Serif SC',serif;--nh:72px;--mw:1200px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nh)}
+body{font-family:var(--fs);color:var(--t);background:var(--w);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}button{cursor:pointer;touch-action:manipulation;font-family:var(--fs)}img{max-width:100%;display:block;height:auto}ul{list-style:none}::selection{background:var(--a);color:#fff}
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:1000;transition:all 0.6s}
+.navbar::before{content:'';position:absolute;inset:0;background:rgba(13,13,15,0.85);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,0.06);opacity:0;transition:opacity 0.6s}
+.navbar.scrolled::before{opacity:1}
+.navbar .in{position:relative;z-index:1;max-width:var(--mw);margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nl{display:flex;align-items:center;gap:12px;color:var(--tl);font-family:var(--fs2);font-size:20px;letter-spacing:3px}
+.nl .ic{width:34px;height:34px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--a)}
+.nlk{display:flex;gap:2px}
+.nlk a{color:rgba(255,255,255,0.55);padding:8px 20px;border-radius:var(--rs);font-size:14px;letter-spacing:0.5px;transition:all 0.3s;position:relative}
+.nlk a::after{content:'';position:absolute;bottom:4px;left:20px;right:20px;height:1.5px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform 0.4s}
+.nlk a:hover{color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.05)}
+.nlk a:hover::after{transform:scaleX(1);transform-origin:left}
+.nlk a.active{color:#fff}.nlk a.active::after{transform:scaleX(1)}
+.hm{display:none;flex-direction:column;gap:5px;padding:12px;margin:-8px;background:none;border:none;z-index:10}
+.hm span{display:block;width:22px;height:1.5px;background:var(--tl);border-radius:2px;transition:all 0.4s}
+.hm.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hm.active span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hm.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.ph{padding:calc(var(--nh) + 60px) 0 48px;background:linear-gradient(135deg,var(--b),var(--b2));text-align:center;position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none}
+.ph .bc{color:var(--g2);font-size:13px;margin-bottom:14px;letter-spacing:1px;position:relative;z-index:1}
+.ph .bc a{color:var(--g2)}.ph .bc a:hover{color:var(--a)}.ph .bc span{color:#fff}
+.ph h1{font-family:var(--fs2);font-size:clamp(30px,3.8vw,42px);color:#fff;letter-spacing:5px;font-weight:400;position:relative;z-index:1}
+.ph .sub{color:rgba(255,255,255,0.4);font-size:13px;letter-spacing:3px;margin-top:10px;position:relative;z-index:1}
+.ct{max-width:var(--mw);margin:0 auto;padding:0 32px}
+.sp{padding:80px 0}
+.st{text-align:center;margin-bottom:48px}
+.st .tag{display:inline-block;font-size:11px;letter-spacing:4px;color:var(--a);text-transform:uppercase;margin-bottom:10px;font-weight:500}
+.st h2{font-family:var(--fs2);font-size:clamp(26px,3.2vw,36px);color:var(--b);letter-spacing:4px;font-weight:400}
+.st h2::after{content:'';display:block;width:36px;height:1.5px;background:var(--a);margin:14px auto 0}
+.st p{color:var(--g2);margin-top:10px;font-size:14px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.f{opacity:0;transform:translateY(30px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.f.s{opacity:1;transform:translateY(0)}
+.f-d1{transition-delay:0.1s}.f-d2{transition-delay:0.2s}.f-d3{transition-delay:0.3s}.f-d4{transition-delay:0.4s}
+.ct-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ct-card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:36px 32px;transition:box-shadow 0.3s}
+.ct-card:hover{box-shadow:var(--sh2)}
+.ct-card .ct-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--a),#d06040);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;margin-bottom:16px}
+.ct-card h3{font-family:var(--fs2);font-size:19px;color:var(--b);letter-spacing:2px;margin-bottom:12px}
+.ct-card .ct-desc{font-size:13px;color:var(--g2);line-height:1.7;margin-bottom:18px}
+.ct-card .ct-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+.ct-card .ct-row .ct-i{width:28px;height:28px;border-radius:50%;background:var(--w);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--a);flex-shrink:0}
+.ct-card .ct-row .ct-t{font-size:14px;color:var(--t)}
+.ct-card .ct-div{height:1px;background:var(--g);margin:16px 0}
+.ct-card .ct-soc{display:flex;gap:8px;flex-wrap:wrap}
+.ct-card .ct-soc a{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border:1px solid var(--g);border-radius:var(--rs);font-size:12px;color:var(--t);transition:all 0.25s}
+.ct-card .ct-soc a:hover{background:var(--a);color:#fff;border-color:var(--a)}
+.ct-card .ct-qr{display:flex;gap:20px;padding-top:14px}
+.ct-card .ct-qr .ct-qi{text-align:center}
+.ct-card .ct-qr .ct-qi .ct-qp{width:84px;height:84px;background:linear-gradient(135deg,var(--b2),var(--b));border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--tl);font-size:10px;letter-spacing:1px;margin-bottom:5px;transition:transform 0.3s}
+.ct-card .ct-qr .ct-qi:hover .ct-qp{transform:scale(1.05)}
+.ct-card .ct-qr .ct-qi span{font-size:11px;color:var(--g2)}
+.ct-card input,.ct-card textarea{width:100%;padding:10px 14px;border:1px solid var(--g);border-radius:8px;font-family:var(--fs);font-size:14px;transition:all 0.25s;background:var(--w);outline:none;box-sizing:border-box;color:var(--t);margin-bottom:12px}
+.ct-card input:focus,.ct-card textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(196,73,44,0.06);background:#fff}
+.ct-card input::placeholder,.ct-card textarea::placeholder{color:#bbb}
+.ct-card textarea{min-height:88px;resize:vertical;margin-bottom:14px}
+.ct-card .ct-btn{width:100%;padding:11px;background:var(--b);color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;transition:all 0.3s;letter-spacing:1px;font-family:var(--fs);box-sizing:border-box;font-weight:500}
+.ct-card .ct-btn:hover{background:var(--a);transform:translateY(-1px);box-shadow:0 6px 16px rgba(196,73,44,0.2)}
+.fg2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
+.fq{background:#fff;border-radius:var(--r);padding:24px;box-shadow:var(--sh);transition:all 0.3s}
+.fq:hover{box-shadow:var(--sh2)}
+.fq .q{font-family:var(--fs2);font-size:14px;color:var(--b);letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fq .q .mk{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--a);color:#fff;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.fq .a{font-size:13px;color:var(--g2);line-height:1.8;padding-left:28px}
+.mp{width:100%;height:320px;border-radius:var(--r);overflow:hidden;margin-top:32px;position:relative;background:var(--w2);z-index:1}
+.mp .mp-inner{width:100%;height:100%;position:relative}
+.mp .mp-overlay{position:absolute;top:10px;left:12px;background:rgba(255,255,255,0.93);backdrop-filter:blur(4px);padding:7px 13px;border-radius:var(--rs);font-size:12px;color:var(--t);z-index:2;box-shadow:0 2px 8px rgba(0,0,0,0.1);display:flex;align-items:center;gap:6px;pointer-events:none}
+.mp .mp-overlay .mpi{font-size:14px}
+footer{background:var(--b);color:var(--g2);padding:56px 0 28px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.fb .fi{width:36px;height:36px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--a);margin-bottom:10px}
+.fb h3{font-family:var(--fs2);font-size:17px;letter-spacing:2px;margin-bottom:8px;color:#fff;font-weight:400}
+.fb p{font-size:13px;color:var(--g2);line-height:1.8;max-width:340px}
+.fc h4{font-size:13px;letter-spacing:2px;margin-bottom:12px;color:#fff;font-weight:500}
+.fc a{display:block;font-size:13px;color:var(--g2);padding:3px 0;transition:color 0.3s}
+.fc a:hover{color:var(--a)}
+.ft{border-top:1px solid rgba(255,255,255,0.04);padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.25)}
+.ft a{color:rgba(255,255,255,0.25)}.ft a:hover{color:var(--a)}
+#bt{position:fixed;bottom:28px;right:28px;width:40px;height:40px;background:var(--b2);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:99;opacity:0;visibility:hidden;transition:all 0.4s;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+#bt.s{opacity:1;visibility:visible}
+#bt:hover{background:var(--a);transform:translateY(-3px);box-shadow:0 6px 20px rgba(196,73,44,0.3)}
+@media(max-width:1024px){.fg2{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .navbar .in{padding:0 20px}
+  .nlk{position:fixed;top:var(--nh);left:0;right:0;background:rgba(13,13,15,0.98);flex-direction:column;padding:12px 20px;gap:0;transform:translateY(-120%);transition:transform 0.5s;backdrop-filter:blur(20px);z-index:999;display:flex;border-bottom:1px solid rgba(255,255,255,0.04)}
+  .nlk.open{transform:translateY(0)}.nlk a{padding:14px 16px;border-radius:0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:15px}
+  .nlk a::after{display:none}.hm{display:flex}
+  .sp{padding:56px 0}.ph{padding:calc(var(--nh) + 40px) 0 36px}.ph h1{letter-spacing:4px}.ct{padding:0 20px}
+  .ct-wrap{grid-template-columns:1fr;gap:20px}.ct-card{padding:28px 24px}.ct-card .ct-qr .ct-qi .ct-qp{width:72px;height:72px}
+  .fg2{gap:16px}.fq{padding:18px}.mp{height:220px}
+  .fg{grid-template-columns:1fr;gap:24px}.ft{flex-direction:column;gap:6px;text-align:center}
+  #bt{bottom:20px;right:20px;width:36px;height:36px;font-size:13px}
+}
+@media(max-width:480px){
+  .cc .cl,.cc .cr{padding:20px 16px}.cc .cl .qr{flex-direction:column;align-items:flex-start;gap:8px}
+  .cc .cl .qr .qi{display:flex;align-items:center;gap:10px}.cc .cl .qr .qi .qp{width:50px;height:50px;font-size:9px;flex-shrink:0}
+  .cc .cl .qr .qi span{font-size:11px;text-align:left}.ct{padding:0 16px}
+}
+</style>
+</head><body>
+
+<nav class="navbar" id="nb"><div class="in">
+<a href="index.html" class="nl"><span class="ic">行</span>行者无疆</a>
+<div class="nlk" id="nl">
+<a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a><a href="heritage.html">非遗</a><a href="results.html">成果</a>
+<a href="contact.html" class="active">联系</a>
+</div>
+<button class="hm" id="hm" aria-label="菜单"><span></span><span></span><span></span></button>
+</div></nav>
+
+<div class="ph"><div class="bc"><a href="index.html">首页</a> / <span>联系</span></div><h1>联系我们</h1><p class="sub">CONTACT US</p></div>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Contact</span><h2>联系方式</h2><p>期待与更多志同道合的朋友携手，共同守护非遗文化</p></div>
+<div class="ct-wrap f">
+<div class="ct-card">
+<div class="ct-icon">&#9993;</div>
+<h3>联系信息</h3>
+<p class="ct-desc">与我们联系，获取最新非遗调研资讯与合作信息</p>
+<div><div class="ct-row"><span class="ct-i">&#9993;</span><span class="ct-t" id="cE">3026644828@qq.com</span></div><div class="ct-row"><span class="ct-i">&#9742;</span><span class="ct-t" id="cP">0559-1234567</span></div><div class="ct-row"><span class="ct-i">&#9872;</span><span class="ct-t" id="cA">辽宁省盘锦市大洼区辽东湾新区大工路2号</span></div></div>
+<div class="ct-div"></div>
+<div class="ct-soc" id="cS"><a href="https://space.bilibili.com/383560973" target="_blank" rel="noopener">&#127760; B站</a><a href="https://www.douyin.com/user/MS4wLjABAAAAfz5E1SatzunHGUvZ6Jbq5eg6WQTAG9EWiZdkhNYF-ga8Dtf8hMtG9Nzenn-le8iZ" target="_blank" rel="noopener">&#127916; 抖音</a></div>
+<div class="ct-div"></div>
+<div class="ct-qr"><div class="ct-qi"><div class="ct-qp">公众号<br>二维码</div><span id="cW">行者无疆实践团</span></div><div class="ct-qi"><div class="ct-qp">小程序<br>二维码</div><span>官方小程序</span></div></div>
+</div>
+<div class="ct-card">
+<div class="ct-icon">&#9998;</div>
+<h3>给我们留言</h3>
+<p class="ct-desc">我们将尽快回复您的留言</p>
+<form id="cf"><input type="text" id="nm" placeholder="您的姓名" required><input type="email" id="em" placeholder="您的邮箱" required><textarea id="ms" placeholder="留言内容" required></textarea><button type="submit" class="ct-btn">发送留言</button></form>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">FAQ</span><h2>常见问题</h2><p>关于行者无疆实践团的常见疑问</p></div>
+<div class="fg2" id="fg2">
+<div class="fq f f-d1"><div class="q"><span class="mk">问</span> 如何加入行者无疆实践团？</div><div class="a">我们每年春秋两季面向全校招新，欢迎对非遗文化感兴趣的各专业同学加入。请关注我们的公众号或邮箱获取最新招新信息。</div></div>
+<div class="fq f f-d2"><div class="q"><span class="mk">问</span> 团队主要开展哪些类型的活动？</div><div class="a">主要开展非遗田野调研、传承人访谈、影像记录、文创设计、文化展览、非遗进校园等活动。</div></div>
+<div class="fq f f-d3"><div class="q"><span class="mk">问</span> 非相关专业的学生可以加入吗？</div><div class="a">当然可以！非遗调研需要跨学科视角，无论是文史哲还是理工科，都能在这里找到施展才华的空间。</div></div>
+<div class="fq f f-d4"><div class="q"><span class="mk">问</span> 团队有固定的活动时间和地点吗？</div><div class="a">团队每周举办一次例会或分享会，地点在校团委活动室。寒暑假期间集中开展实地调研。</div></div>
+</div>
+</div>
+</section>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Location</span><h2>找到我们</h2><p>欢迎前来交流</p></div>
+<div class="mp f">
+  <div class="mp-overlay"><span class="mpi">&#9872;</span>辽宁省盘锦市大洼区辽东湾新区大工路2号</div>
+  <div class="mp-inner" id="map"></div>
+</div>
+<script>window._AMapSecurityConfig={securityJsCode:'413914cceb1bf935a77fd42bd4717ef7'}</script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=86dc77bf2ca201a52380f16ba3a0e62e"></script>
+<style>.mp .mp-inner{width:100%;height:100%;background:var(--w2);border-radius:var(--r);border:1px solid var(--g);overflow:hidden;box-shadow:var(--sh)}</style>
+<div class="mp-inner" id="map"></div>
+<script>
+setTimeout(function(){
+  var d=document.getElementById('map');if(!d||typeof AMap==='undefined')return;
+  var m=new AMap.Map('map',{zoom:15,center:[122.07,40.71],scrollWheel:false,showIndoorMap:false,mapStyle:'amap://styles/fresh'});
+  new AMap.Marker({position:[122.07,40.71],title:'大连理工大学盘锦校区'}).setMap(m);
+  d.addEventListener('mouseenter',function(){m.setStatus({scrollWheel:true})});
+  d.addEventListener('mouseleave',function(){m.setStatus({scrollWheel:false})});
+},800);
+</script>
+</div>
+</section>
+
+<footer><div class="ct">
+<div class="fg"><div class="fb"><div class="fi">行</div><h3>行者无疆实践团</h3><p>以青春之足丈量华夏文脉，用青年视角记录非遗之美。我们一直在路上。</p></div>
+<div class="fc"><h4>导航</h4><a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a><a href="heritage.html">非遗</a><a href="results.html">成果</a><a href="contact.html">联系</a></div>
+<div class="fc"><h4>关注</h4><a>公众号：行者无疆实践团</a><a href="https://www.douyin.com/user/MS4wLjABAAAAfz5E1SatzunHGUvZ6Jbq5eg6WQTAG9EWiZdkhNYF-ga8Dtf8hMtG9Nzenn-le8iZ" target="_blank" rel="noopener">抖音官方号</a><a href="https://space.bilibili.com/383560973" target="_blank" rel="noopener">B站空间</a></div></div>
+<div class="ft"><span>&copy; 2025-2026 行者无疆实践团</span><span><a href="#">皖ICP备 2025XXXXXXXX 号</a></span></div>
+</div></footer>
+<button id="bt">&#8593;</button>
+<script>
+(function(){
+'use strict';
+document.getElementById('bt').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('scroll',function(){document.getElementById('bt').classList.toggle('s',window.scrollY>500)});
+var nb=document.getElementById('nb');window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>60)});
+var h=document.getElementById('hm'),n=document.getElementById('nl');
+if(h){h.addEventListener('click',function(){h.classList.toggle('active');n.classList.toggle('open')});
+n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){h.classList.remove('active');n.classList.remove('open')})})}
+var fe=document.querySelectorAll('.f');
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});fe.forEach(function(el){o.observe(el)})}
+else fe.forEach(function(el){el.classList.add('s')});
+
+document.getElementById('cf').addEventListener('submit',function(e){
+e.preventDefault();var btn=this.querySelector('.btn'),t=btn.textContent;
+btn.textContent='✓ 已收到';btn.style.background='#3d7a5a';
+setTimeout(function(){btn.textContent=t;btn.style.background=''},3000);this.reset();
+});
+
+fetch('/api/contact').then(function(r){return r.json()}).then(function(d){
+if(!d)return;
+if(d.email)document.getElementById('cE').textContent=d.email;if(d.phone)document.getElementById('cP').textContent=d.phone;
+if(d.address)document.getElementById('cA').textContent=d.address;if(d.wechat_name)document.getElementById('cW').textContent=d.wechat_name;
+var sc=document.getElementById('cS');if(sc){var ls=sc.querySelectorAll('a');if(ls.length>=1&&d.bilibili_url)ls[0].href=d.bilibili_url;if(ls.length>=2&&d.douyin_url)ls[1].href=d.douyin_url}
+var qn=document.getElementById('cW');if(qn&&d.wechat_name)qn.textContent=d.wechat_name
+if(d.faq&&d.faq.length){var fq=document.querySelectorAll('.fq');d.faq.forEach(function(f,i){if(fq[i]){var q=fq[i].querySelector('.q');var a=fq[i].querySelector('.a');if(q)q.innerHTML='<span class="mk">问</span> '+f.question;if(a)a.textContent=f.answer}})}
+}).catch(function(){});
+})();
+</script></body></html>

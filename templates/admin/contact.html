@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% set active = 'contact' %}
+{% block page_title %}编辑 — 联系我们{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('admin_contact') }}">
+<div class="card">
+    <h3>联系方式</h3>
+    <div class="form-row">
+        <div class="form-group"><label>邮箱</label><input name="email" value="{{ data.email }}"></div>
+        <div class="form-group"><label>电话</label><input name="phone" value="{{ data.phone }}"></div>
+    </div>
+    <div class="form-group"><label>地址</label><input name="address" value="{{ data.address }}"></div>
+    <div class="form-group"><label>微信公众号名称</label><input name="wechat_name" value="{{ data.wechat_name }}"></div>
+    <div class="form-row">
+        <div class="form-group"><label>抖音链接</label><input name="douyin_url" value="{{ data.douyin_url }}"></div>
+        <div class="form-group"><label>B站链接</label><input name="bilibili_url" value="{{ data.bilibili_url }}"></div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>常见问题</h3>
+    {% for f in data.faq %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div class="form-group"><label>问题</label><input name="faq_q_{{ loop.index0 }}" value="{{ f.question }}"></div>
+        <div class="form-group"><label>答案</label><textarea name="faq_a_{{ loop.index0 }}" rows="3">{{ f.answer }}</textarea></div>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="display:flex;gap:12px;margin-top:24px;">
+    <button type="submit" class="btn btn-primary">保存更改</button>
+</div>
+</form>
+{% endblock %}

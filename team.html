@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>团队 | 行者无疆实践团</title>
+<style>
+:root{--b:#0d0d0f;--b2:#1a1a1e;--w:#f8f6f2;--w2:#f0ece6;--a:#c4492c;--a2:#a83a20;--ag:#3d7a5a;--t:#1a1a1c;--tl:#e8e4de;--g:#d5d0ca;--g2:#8a8580;--sh:0 8px 32px rgba(0,0,0,0.08);--sh2:0 16px 48px rgba(0,0,0,0.14);--r:16px;--rs:8px;--t:0.5s cubic-bezier(0.22,1,0.36,1);--fs:'Inter','PingFang SC','Microsoft YaHei',sans-serif;--fs2:'STKaiti','KaiTi','Noto Serif SC',serif;--nh:72px;--mw:1200px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nh)}
+body{font-family:var(--fs);color:var(--t);background:var(--w);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;touch-action:manipulation;font-family:var(--fs)}
+img{max-width:100%;display:block;height:auto}
+ul{list-style:none}
+::selection{background:var(--a);color:#fff}
+
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:1000;transition:all 0.6s}
+.navbar::before{content:'';position:absolute;inset:0;background:rgba(13,13,15,0.85);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,0.06);opacity:0;transition:opacity 0.6s}
+.navbar.scrolled::before{opacity:1}
+.navbar .in{position:relative;z-index:1;max-width:var(--mw);margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nl{display:flex;align-items:center;gap:12px;color:var(--tl);font-family:var(--fs2);font-size:20px;letter-spacing:3px}
+.nl .ic{width:34px;height:34px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--a)}
+.nlk{display:flex;gap:2px}
+.nlk a{color:rgba(255,255,255,0.55);padding:8px 20px;border-radius:var(--rs);font-size:14px;letter-spacing:0.5px;transition:all 0.3s;position:relative}
+.nlk a::after{content:'';position:absolute;bottom:4px;left:20px;right:20px;height:1.5px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform 0.4s}
+.nlk a:hover{color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.05)}
+.nlk a:hover::after{transform:scaleX(1);transform-origin:left}
+.nlk a.active{color:#fff}
+.nlk a.active::after{transform:scaleX(1)}
+.hm{display:none;flex-direction:column;gap:5px;padding:12px;margin:-8px;background:none;border:none;z-index:10}
+.hm span{display:block;width:22px;height:1.5px;background:var(--tl);border-radius:2px;transition:all 0.4s}
+.hm.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hm.active span:nth-child(2){opacity:0;transform:translateX(-8px)}
+.hm.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+.ph{padding:calc(var(--nh) + 60px) 0 48px;background:linear-gradient(135deg,var(--b),var(--b2));text-align:center;position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none}
+.ph .bc{color:var(--g2);font-size:13px;margin-bottom:14px;letter-spacing:1px;position:relative;z-index:1}
+.ph .bc a{color:var(--g2)}.ph .bc a:hover{color:var(--a)}.ph .bc span{color:#fff}
+.ph h1{font-family:var(--fs2);font-size:clamp(30px,3.8vw,42px);color:#fff;letter-spacing:5px;font-weight:400;position:relative;z-index:1}
+.ph .sub{color:rgba(255,255,255,0.4);font-size:13px;letter-spacing:3px;margin-top:10px;position:relative;z-index:1}
+.ct{max-width:var(--mw);margin:0 auto;padding:0 32px}
+.sp{padding:80px 0}
+.st{text-align:center;margin-bottom:48px}
+.st .tag{display:inline-block;font-size:11px;letter-spacing:4px;color:var(--a);text-transform:uppercase;margin-bottom:10px;font-weight:500}
+.st h2{font-family:var(--fs2);font-size:clamp(26px,3.2vw,36px);color:var(--b);letter-spacing:4px;font-weight:400}
+.st h2::after{content:'';display:block;width:36px;height:1.5px;background:var(--a);margin:14px auto 0}
+.st p{color:var(--g2);margin-top:10px;font-size:14px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+.f{opacity:0;transform:translateY(30px);transition:all 0.9s cubic-bezier(0.22,1,0.36,1)}
+.f.s{opacity:1;transform:translateY(0)}
+.f-d1{transition-delay:0.1s}.f-d2{transition-delay:0.2s}.f-d3{transition-delay:0.3s}.f-d4{transition-delay:0.4s}.f-d5{transition-delay:0.5s}
+
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tc{background:#fff;border-radius:var(--r);padding:36px 28px;text-align:center;box-shadow:var(--sh);transition:all 0.5s;border:1px solid rgba(0,0,0,0.02)}
+.tc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.tc .ic{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;overflow:hidden;background:var(--w2);display:flex;align-items:center;justify-content:center;border:2px solid var(--tl)}
+.tc .ic img{width:100%;height:100%;object-fit:cover}
+.tc h3{font-family:var(--fs2);font-size:19px;color:var(--b);letter-spacing:2px;margin-bottom:6px}
+.tc .sb{font-size:11px;color:var(--a);letter-spacing:2px;margin-bottom:10px}
+.tc p{color:var(--g2);font-size:14px;line-height:1.8}
+.tm{text-align:center;max-width:600px;margin:44px auto 0;padding:36px;border-top:1px solid var(--g)}
+.tm blockquote{font-family:var(--fs2);font-size:17px;color:var(--b2);letter-spacing:2px;line-height:2}
+.tm blockquote::before{content:'\201C';font-size:36px;color:var(--a);line-height:0;vertical-align:-14px;margin-right:6px;opacity:0.5}
+.tm blockquote::after{content:'\201D';font-size:36px;color:var(--a);line-height:0;vertical-align:-8px;margin-left:6px;opacity:0.5}
+
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mc{background:#fff;border-radius:var(--r);padding:28px 24px;text-align:center;box-shadow:var(--sh);transition:all 0.5s}
+.mc:hover{transform:translateY(-6px);box-shadow:var(--sh2)}
+.mc .av{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;overflow:hidden;background:var(--w2);display:flex;align-items:center;justify-content:center;position:relative;border:2px solid var(--tl)}
+.mc .av img{width:100%;height:100%;object-fit:cover}
+.mc .av .bdg{position:absolute;bottom:-2px;right:-2px;width:26px;height:26px;border-radius:50%;background:var(--a);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:10px;z-index:1}
+.mc .av .init{font-family:var(--fs2);font-size:24px;color:var(--g2);position:absolute}
+.mc h4{font-family:var(--fs2);font-size:17px;color:var(--b);letter-spacing:2px;margin-bottom:2px}
+.mc .rl{font-size:12px;color:var(--a);letter-spacing:1px;margin-bottom:2px}
+.mc .mj{font-size:11px;color:var(--g2);margin-bottom:8px}
+.mc p{color:var(--g2);font-size:13px;line-height:1.7}
+
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
+.si{text-align:center;padding:20px 10px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);transition:all 0.5s}
+.si:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.si .num{font-family:var(--fs2);font-size:30px;color:var(--a);letter-spacing:2px}
+.si .num span{font-size:16px}
+.si .lb{font-size:11px;color:var(--g2);letter-spacing:1px;margin-top:4px}
+
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.dc{background:#fff;border-radius:var(--r);padding:32px 24px;box-shadow:var(--sh);transition:all 0.5s;position:relative;border-left:3px solid var(--a)}
+.dc:hover{transform:translateX(4px);box-shadow:var(--sh2)}
+.dc h4{font-family:var(--fs2);font-size:17px;color:var(--b);letter-spacing:2px;margin-bottom:10px}
+.dc p{color:var(--g2);font-size:14px;line-height:1.8;margin-bottom:8px}
+.dc ul li{font-size:13px;color:var(--g2);padding:3px 0 3px 16px;position:relative}
+.dc ul li::before{content:'—';position:absolute;left:0;color:var(--a)}
+
+.tl{max-width:780px;margin:36px auto 0}
+.ti{display:flex;gap:20px;padding:16px 24px;border-radius:var(--rs);align-items:flex-start;transition:background 0.3s}
+.ti:hover{background:rgba(0,0,0,0.02)}
+.ti .td{width:90px;flex-shrink:0;display:flex;align-items:flex-start;justify-content:center;padding-top:12px}
+.ti .td .tm{font-size:12px;color:#fff;font-weight:600;letter-spacing:1px;background:var(--a);padding:4px 18px;border-radius:6px;line-height:1;text-align:center;white-space:nowrap}
+.ti .tc{flex:1;display:flex;gap:16px;align-items:center;min-height:0}
+.ti .tt{flex:1}
+.ti .tt h4{font-family:var(--fs2);font-size:17px;color:var(--b);letter-spacing:1px;margin:0 0 2px;line-height:1.3}
+.ti .tt p{font-size:14px;color:var(--g2);line-height:1.5;margin:0}
+.ti .timg{width:110px;height:74px;border-radius:var(--rs);background-size:cover;background-position:center;flex-shrink:0;transition:transform 0.4s;box-shadow:var(--sh)}
+
+footer{background:var(--b);color:var(--g2);padding:56px 0 28px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.fb .fi{width:36px;height:36px;border:1.5px solid var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--a);margin-bottom:10px}
+.fb h3{font-family:var(--fs2);font-size:17px;letter-spacing:2px;margin-bottom:8px;color:#fff;font-weight:400}
+.fb p{font-size:13px;color:var(--g2);line-height:1.8;max-width:340px}
+.fc h4{font-size:13px;letter-spacing:2px;margin-bottom:12px;color:#fff;font-weight:500}
+.fc a{display:block;font-size:13px;color:var(--g2);padding:3px 0;transition:color 0.3s}
+.fc a:hover{color:var(--a)}
+.ft{border-top:1px solid rgba(255,255,255,0.04);padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.25)}
+.ft a{color:rgba(255,255,255,0.25)}.ft a:hover{color:var(--a)}
+
+#bt{position:fixed;bottom:28px;right:28px;width:40px;height:40px;background:var(--b2);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:99;opacity:0;visibility:hidden;transition:all 0.4s;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+#bt.s{opacity:1;visibility:visible}
+#bt:hover{background:var(--a);transform:translateY(-3px);box-shadow:0 6px 20px rgba(196,73,44,0.3)}
+
+@media(max-width:1024px){
+  .tg,.mg,.dg{grid-template-columns:repeat(2,1fr)}
+  .sg{grid-template-columns:repeat(3,1fr)}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .navbar .in{padding:0 20px}
+  .nlk{position:fixed;top:var(--nh);left:0;right:0;background:rgba(13,13,15,0.98);flex-direction:column;padding:12px 20px;gap:0;transform:translateY(-120%);transition:transform 0.5s;backdrop-filter:blur(20px);z-index:999;display:flex;border-bottom:1px solid rgba(255,255,255,0.04)}
+  .nlk.open{transform:translateY(0)}
+  .nlk a{padding:14px 16px;border-radius:0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:15px}
+  .nlk a::after{display:none}
+  .hm{display:flex}
+  .sp{padding:56px 0}
+  .ph{padding:calc(var(--nh) + 40px) 0 36px}
+  .ph h1{letter-spacing:4px}
+  .ct{padding:0 20px}
+  .tg,.mg,.dg{grid-template-columns:1fr;gap:20px}
+  .sg{grid-template-columns:repeat(2,1fr);gap:12px}
+  .si .num{font-size:24px}
+  .ti{flex-direction:column;gap:8px;padding:12px 0}
+  .ti .td{width:auto}
+  .ti .tc{flex-direction:column;gap:8px}
+  .ti .timg{width:100%;height:130px}
+  .fg{grid-template-columns:1fr;gap:24px}
+  .ft{flex-direction:column;gap:6px;text-align:center}
+  #bt{bottom:20px;right:20px;width:36px;height:36px;font-size:13px}
+}
+@media(max-width:480px){
+  .sg{grid-template-columns:repeat(2,1fr);gap:8px}
+  .si{padding:14px 6px}.si .num{font-size:20px}
+  .ct{padding:0 16px}
+}
+</style>
+</head><body>
+
+<nav class="navbar" id="nb"><div class="in">
+<a href="index.html" class="nl"><span class="ic">行</span>行者无疆</a>
+<div class="nlk" id="nl">
+<a href="index.html">首页</a>
+<a href="team.html" class="active">团队</a>
+<a href="practice.html">实践</a>
+<a href="heritage.html">非遗</a>
+<a href="results.html">成果</a>
+<a href="contact.html">联系</a>
+</div>
+<button class="hm" id="hm" aria-label="菜单"><span></span><span></span><span></span></button>
+</div></nav>
+
+<div class="ph">
+<div class="bc"><a href="index.html">首页</a> / <span>团队</span></div>
+<h1>团队介绍</h1>
+<p class="sub">ABOUT US</p>
+</div>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Mission</span><h2>关于我们</h2><p>行者无疆实践团是一支专注于非物质文化遗产调研与传统文化传承的大学生社会实践团队</p></div>
+<div class="tg">
+<div class="tc f f-d1"><div class="ic"><img src="images/heritage1_600x450.jpg" alt="团队宗旨"></div><h3>团队宗旨</h3><div class="sb">MISSION</div><p>以"行者无疆，探迹非遗"为核心理念，深入全国各地开展非遗文化调研，记录濒危技艺，传播传统文化，用青年视角讲好中国故事。</p></div>
+<div class="tc f f-d2"><div class="ic"><img src="images/heritage2_600x450.jpg" alt="成员理念"></div><h3>成员理念</h3><div class="sb">PHILOSOPHY</div><p>汇聚来自不同专业背景的优秀青年，以跨学科视角开展文化调研。每一位成员都是文化的记录者、传承者和传播者。</p></div>
+<div class="tc f f-d3"><div class="ic"><img src="images/heritage3_600x450.jpg" alt="实践方向"></div><h3>实践方向</h3><div class="sb">DIRECTIONS</div><p>聚焦非遗文化调研、传统文化传承、文旅融合发展三大方向，通过田野调查、影像记录、文创开发等方式活化传统文化。</p></div>
+</div>
+<div class="tm f f-d4"><blockquote>用脚步丈量文化的厚度，用青春守护民族的根脉</blockquote></div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Core Members</span><h2>核心成员</h2><p>汇聚多学科背景的优秀青年，以跨学科视角开展非遗文化调研</p></div>
+<div class="mg" id="mg">
+<div class="mc f f-d1"><div class="av">张<span class="bdg">&#9733;</span></div><h4>张明远</h4><div class="rl">团队负责人</div><div class="mj">文化遗产学</div><p>负责团队整体规划与统筹协调，曾参与多项国家级非遗课题研究。</p></div>
+<div class="mc f f-d2"><div class="av">李</div><h4>李思雨</h4><div class="rl">副负责人</div><div class="mj">新闻传播学</div><p>负责团队宣传与对外联络，擅长新媒体运营与品牌传播。</p></div>
+<div class="mc f f-d3"><div class="av">王</div><h4>王浩然</h4><div class="rl">调研组长</div><div class="mj">历史学</div><p>负责田野调查方案设计与执行，多次带队深入皖南、赣北地区。</p></div>
+<div class="mc f f-d4"><div class="av">陈</div><h4>陈雅文</h4><div class="rl">影像组长</div><div class="mj">广播电视学</div><p>负责非遗影像记录与纪录片创作，作品曾获省级一等奖。</p></div>
+<div class="mc f f-d5"><div class="av">刘</div><h4>刘子轩</h4><div class="rl">文创组长</div><div class="mj">产品设计</div><p>负责非遗文创产品设计与开发，致力于传统与现代融合。</p></div>
+<div class="mc f f-d5"><div class="av">赵</div><h4>赵雨晴</h4><div class="rl">宣传组长</div><div class="mj">汉语言文学</div><p>负责团队文案策划与内容创作，擅长非遗故事的深度挖掘。</p></div>
+</div>
+</div>
+</section>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">By the Numbers</span><h2>团队数据</h2><p>用数据见证我们的成长与坚守</p></div>
+<div class="sg" id="sg" style="display:none">
+<div class="si f f-d1"><div class="num">20<span>+</span></div><div class="lb">团队成员</div></div>
+<div class="si f f-d2"><div class="num">8</div><div class="lb">实践省市</div></div>
+<div class="si f f-d3"><div class="num">10<span>+</span></div><div class="lb">调研报告</div></div>
+<div class="si f f-d4"><div class="num">30<span>+</span></div><div class="lb">非遗项目</div></div>
+<div class="si f f-d5"><div class="num">15<span>+</span></div><div class="lb">文创作品</div></div>
+<div class="si f f-d5"><div class="num">20<span>+</span></div><div class="lb">媒体报道</div></div>
+</div>
+</div>
+</section>
+
+<section class="sp" style="background:var(--w2)">
+<div class="ct">
+<div class="st f"><span class="tag">Directions</span><h2>实践方向</h2><p>三大核心方向，系统推进非遗文化调研与传承</p></div>
+<div class="dg">
+<div class="dc f f-d1"><h4>非遗文化调研</h4><p>采用田野调查法、口述史法、文献分析法，深入非遗项目发源地开展系统调研，多维度记录非遗完整面貌。</p><ul><li>田野调查与深度访谈</li><li>工艺流程图谱绘制</li><li>数字化记录与存档</li></ul></div>
+<div class="dc f f-d2"><h4>传统文化传承</h4><p>通过教育推广、社区参与、新媒体传播等方式，让传统文化重新融入日常生活。</p><ul><li>非遗进校园活动</li><li>社区工作坊与体验课</li><li>传承人扶持计划</li></ul></div>
+<div class="dc f f-d3"><h4>文旅融合发展</h4><p>研究非遗与旅游产业的融合发展模式，探索文化资源的创造性转化路径。</p><ul><li>非遗旅游线路设计</li><li>非遗主题文创开发</li><li>非遗研学课程开发</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="sp">
+<div class="ct">
+<div class="st f"><span class="tag">Our Journey</span><h2>发展历程</h2><p>从萌芽到成长，每一步都承载着对文化的热爱与坚守</p></div>
+<div class="tl" style="display:none">
+<div class="ti f"><div class="td"><div class="tm">2024.03</div></div><div class="tc"><div class="tt"><h4>团队成立</h4><p>一群热爱传统文化的青年学子齐聚一堂，正式组建非遗文化调研团队。</p></div><div class="timg" style="background-image:url('images/tl1_240x160.jpg')"></div></div></div>
+<div class="ti f"><div class="td"><div class="tm">2024.07</div></div><div class="tc"><div class="tt"><h4>首次调研——皖南</h4><p>奔赴安徽泾县、歙县，深入宣纸、徽墨、歙砚制作工坊，与多位传承人深度访谈。</p></div><div class="timg" style="background-image:url('images/tl2_240x160.jpg')"></div></div></div>
+<div class="ti f"><div class="td"><div class="tm">2024.09</div></div><div class="tc"><div class="tt"><h4>正式命名</h4><p>团队正式命名为"行者无疆实践团"，确立"行者无疆，探迹非遗"核心理念。</p></div><div class="timg" style="background-image:url('images/tl3_240x160.jpg')"></div></div></div>
+<div class="ti f"><div class="td"><div class="tm">2025.03</div></div><div class="tc"><div class="tt"><h4>获校级重点项目</h4><p>获评校级重点项目，团队从6人扩展至20人，获得专项经费支持。</p></div><div class="timg" style="background-image:url('images/tl4_240x160.jpg')"></div></div></div>
+<div class="ti f"><div class="td"><div class="tm">2025.07-10</div></div><div class="tc"><div class="tt"><h4>多地实践展开</h4><p>分赴皖南、景德镇、乌镇、青岛开展系统调研，形成多篇高质量调研报告。</p></div><div class="timg" style="background-image:url('images/tl5_240x160.jpg')"></div></div></div>
+<div class="ti f"><div class="td"><div class="tm">2025.12</div></div><div class="tc"><div class="tt"><h4>成果汇报展</h4><p>成功举办非遗调研成果汇报展，展出照片200余幅、实物50余件，获广泛关注。</p></div><div class="timg" style="background-image:url('images/tl6_240x160.jpg')"></div></div></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="ct">
+<div class="fg">
+<div class="fb"><div class="fi">行</div><h3>行者无疆实践团</h3><p>以青春之足丈量华夏文脉，用青年视角记录非遗之美。我们一直在路上。</p></div>
+<div class="fc"><h4>导航</h4><a href="index.html">首页</a><a href="team.html">团队</a><a href="practice.html">实践</a><a href="heritage.html">非遗</a><a href="results.html">成果</a><a href="contact.html">联系</a></div>
+<div class="fc"><h4>关注</h4><a>公众号：行者无疆实践团</a><a href="https://www.douyin.com/user/MS4wLjABAAAAfz5E1SatzunHGUvZ6Jbq5eg6WQTAG9EWiZdkhNYF-ga8Dtf8hMtG9Nzenn-le8iZ" target="_blank" rel="noopener">抖音官方号</a><a href="https://space.bilibili.com/383560973" target="_blank" rel="noopener">B站空间</a></div>
+</div>
+<div class="ft"><span>&copy; 2025-2026 行者无疆实践团</span><span><a href="#">皖ICP备 2025XXXXXXXX 号</a></span></div>
+</div>
+</footer>
+
+<button id="bt">&#8593;</button>
+
+<script>
+(function(){
+'use strict';
+document.getElementById('bt').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('scroll',function(){document.getElementById('bt').classList.toggle('s',window.scrollY>500)});
+var nb=document.getElementById('nb');
+window.addEventListener('scroll',function(){nb.classList.toggle('scrolled',window.scrollY>60)});
+var h=document.getElementById('hm'),n=document.getElementById('nl');
+if(h){h.addEventListener('click',function(){h.classList.toggle('active');n.classList.toggle('open')});
+n.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){h.classList.remove('active');n.classList.remove('open')})})}
+var fe=document.querySelectorAll('.f');
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});fe.forEach(function(el){o.observe(el)})}
+else fe.forEach(function(el){el.classList.add('s')});
+
+if(window._pageData&&window._pageData.team){(function(){var d=window._pageData.team;var desc=document.querySelector('.st p');if(desc&&d.description)desc.textContent=d.description;var cards=document.querySelectorAll('.tc');d.cards.forEach(function(c,i){if(cards[i]){cards[i].querySelector('h3').textContent=c.title;cards[i].querySelector('.sb').textContent=c.subtitle;cards[i].querySelector('p').textContent=c.content;var ci=cards[i].querySelector('.ic img');if(ci&&c.image)ci.src=c.image}});var mt=document.querySelector('.tm blockquote');if(mt&&d.motto)mt.textContent=d.motto;var mg=document.getElementById('mg');if(mg&&d.members){mg.innerHTML='';d.members.forEach(function(m,i){var div=document.createElement('div');div.className='mc f f-d'+(i%5+1);var star=i===0?'<span class="bdg">&#9733;</span>':'';var av=m.photo?'<img src="'+m.photo+'" alt="'+m.name+'">':'<span class="init">'+m.name.charAt(0)+'</span>';div.innerHTML='<div class="av">'+av+star+'</div><h4>'+m.name+'</h4><div class="rl">'+(m.role||'')+'</div><div class="mj">'+(m.major||'')+'</div><p>'+(m.desc||'')+'</p>';mg.appendChild(div)});mg.style.display=''};var si=document.querySelectorAll('.si');d.stats.forEach(function(s,i){if(si[i]){si[i].querySelector('.num').innerHTML=s.num;si[i].querySelector('.lb').textContent=s.label}});var sg=document.getElementById('sg');if(sg)sg.style.display='';var tl=document.querySelector('.tl');if(tl&&d.timeline){tl.innerHTML='';d.timeline.forEach(function(t,i){var div=document.createElement('div');div.className='ti f';div.innerHTML='<div class="td"><div class="tm">'+t.date+'</div></div><div class="tc"><div class="tt"><h4>'+t.title+'</h4><p>'+(t.desc||'')+'</p></div><div class="timg" style="background-image:url('+(t.image||'images/placeholder.jpg')+')"></div></div>';tl.appendChild(div)});tl.style.display=''}})()}
+fetch('/api/team').then(function(r){return r.json()}).then(function(d){
+if(!d)return;
+var desc=document.querySelector('.st p');if(desc&&d.description)desc.textContent=d.description;
+var cards=document.querySelectorAll('.tc');
+d.cards.forEach(function(c,i){if(cards[i]){cards[i].querySelector('h3').textContent=c.title;cards[i].querySelector('.sb').textContent=c.subtitle;cards[i].querySelector('p').textContent=c.content;var ci=cards[i].querySelector('.ic img');if(ci&&c.image)ci.src=c.image}});
+var mt=document.querySelector('.tm blockquote');if(mt&&d.motto)mt.textContent=d.motto;
+var mg=document.getElementById('mg');if(mg&&d.members){mg.innerHTML='';
+d.members.forEach(function(m,i){var div=document.createElement('div');div.className='mc f f-d'+(i%5+1);var star=i===0?'<span class="bdg">&#9733;</span>':'';var av=m.photo?'<img src="'+m.photo+'" alt="'+m.name+'">':'<span class="init">'+m.name.charAt(0)+'</span>';div.innerHTML='<div class="av">'+av+star+'</div><h4>'+m.name+'</h4><div class="rl">'+(m.role||'')+'</div><div class="mj">'+(m.major||'')+'</div><p>'+(m.desc||'')+'</p>';mg.appendChild(div)});mg.style.display='';
+if('IntersectionObserver'in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o.unobserve(e.target)}})},{threshold:0.12});mg.querySelectorAll('.f').forEach(function(el){o.observe(el)})}}
+var si=document.querySelectorAll('.si');
+d.stats.forEach(function(s,i){if(si[i]){si[i].querySelector('.num').innerHTML=s.num;si[i].querySelector('.lb').textContent=s.label}});var sg=document.getElementById('sg');if(sg)sg.style.display='';
+var tl=document.querySelector('.tl');if(tl&&d.timeline){tl.innerHTML='';
+d.timeline.forEach(function(t,i){var div=document.createElement('div');div.className='ti f';div.innerHTML='<div class="td"><div class="tm">'+t.date+'</div></div><div class="tc"><div class="tt"><h4>'+t.title+'</h4><p>'+(t.desc||'')+'</p></div><div class="timg" style="background-image:url('+(t.image||'images/placeholder.jpg')+')"></div></div>';tl.appendChild(div)});tl.style.display='';
+if('IntersectionObserver'in window){var o2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('s');o2.unobserve(e.target)}})},{threshold:0.12});tl.querySelectorAll('.f').forEach(function(el){o2.observe(el)})}}
+}).catch(function(){});
+})();
+</script>
+</body></html>

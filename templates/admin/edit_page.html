@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% set active = 'practice' %}
+{% block page_title %}编辑详情页 — {{ filename }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h3>正在编辑：{{ filename }}</h3>
+    {% if msg %}<div class="msg">{{ msg }}</div>{% endif %}
+    <p style="font-size:13px;color:#999;margin-bottom:16px;">直接编辑 HTML 源码，修改后点击保存。</p>
+    <form method="post">
+        <div class="form-group">
+            <textarea name="content" rows="30" style="width:100%;font-family:monospace;font-size:13px;padding:16px;border:1px solid var(--g);border-radius:var(--rs);outline:none;box-sizing:border-box;background:var(--w);">{{ content }}</textarea>
+        </div>
+        <div style="display:flex;gap:12px;">
+            <button type="submit" class="btn btn-primary">保存更改</button>
+            <a href="{{ url_for('admin_practice') }}" class="btn btn-secondary">返回实践管理</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

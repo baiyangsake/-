@@ -1,0 +1,103 @@
+{
+  "stats": [
+    {
+      "num": "10+",
+      "label": "调研报告"
+    },
+    {
+      "num": "10+",
+      "label": "影像资料"
+    },
+    {
+      "num": "10+",
+      "label": "文创产品"
+    },
+    {
+      "num": "10+",
+      "label": "场成果展览"
+    },
+    {
+      "num": "10+",
+      "label": "媒体报道"
+    },
+    {
+      "num": "10+",
+      "label": "线上传播量"
+    }
+  ],
+  "awards": [
+    {
+      "title": "1",
+      "from": "",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "title": "2",
+      "from": "",
+      "desc": "",
+      "photo": ""
+    }
+  ],
+  "media": [
+    {
+      "title": "",
+      "desc": "",
+      "source": "",
+      "url": "",
+      "image": ""
+    },
+    {
+      "title": "",
+      "desc": "",
+      "source": "",
+      "url": "",
+      "image": ""
+    }
+  ],
+  "galleries": {
+    "photos": [
+      {
+        "src": "images/placeholder.jpg",
+        "label": "新照片"
+      },
+      {
+        "src": "images/h3_600x450.jpg",
+        "label": "蓝印花布技艺"
+      },
+      {
+        "src": "images/h1_600x450.jpg",
+        "label": "徽墨制作调研"
+      },
+      {
+        "src": "images/h2_600x450.jpg",
+        "label": "陶瓷技艺体验"
+      },
+      {
+        "src": "images/placeholder.jpg",
+        "label": "新照片"
+      }
+    ],
+    "works": [
+      {
+        "title": "非遗明信片",
+        "desc": "以非遗元素为主题设计的系列明信片",
+        "image": "",
+        "url": ""
+      },
+      {
+        "title": "文创帆布包",
+        "desc": "融入传统纹样的环保帆布包",
+        "image": "",
+        "url": ""
+      },
+      {
+        "title": "调研手记",
+        "desc": "团队成员的非遗调研笔记汇编",
+        "image": "",
+        "url": ""
+      }
+    ],
+    "video_bvid": "BV1xyAoz8E29"
+  }
+}

@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+{% set active = 'backup' %}
+{% block page_title %}备份与回档{% endblock %}
+{% block content %}
+
+<!-- 操作栏 -->
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+    <form method="post" action="{{ url_for('admin_backup_create') }}" style="display:inline;">
+        <button type="submit" class="btn btn-primary">&#x21bb; 创建新备份</button>
+    </form>
+</div>
+
+<!-- 备份列表 -->
+<div class="card">
+    <h3>备份列表</h3>
+    {% if backups %}
+    {% for b in backups %}
+    <div class="item-card">
+        <div class="info">
+            <h4>{{ b.name }}</h4>
+            <p>&#128197; {{ b.time }} &nbsp;|&nbsp; &#128190; {{ b.size }}</p>
+        </div>
+        <div class="actions">
+            <form method="post" action="{{ url_for('admin_backup_restore', backup_name=b.name) }}"
+                  style="display:inline;"
+                  onsubmit="return confirm('⚠️ 恢复操作将覆盖当前所有数据（data/、images/、picture/、*.html、app.py）。\n\n建议先创建最新备份再恢复。\n\n确定要继续吗？');">
+                <button type="submit" class="btn btn-primary btn-sm">&#x21A9; 回档恢复</button>
+            </form>
+            <a href="{{ url_for('admin_backup_delete', backup_name=b.name) }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('确定要删除备份「{{ b.name }}」吗？')">&#x2716; 删除</a>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="empty">
+        <p style="font-size:32px;margin-bottom:8px;">&#128451;</p>
+        <p>暂无备份</p>
+        <p style="font-size:12px;margin-top:4px;">点击上方「创建新备份」按钮开始备份</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- 备份说明 -->
+<div class="card">
+    <h3>备份说明</h3>
+    <div style="font-size:13px;color:#666;line-height:2.2;">
+        <p>&#9632; <strong>备份内容</strong>：所有数据文件（<code>data/</code>）、图片文件（<code>images/</code>、<code>picture/</code>）、静态页面（<code>*.html</code>）、后端程序（<code>app.py</code>）</p>
+        <p>&#9632; <strong>回档操作</strong>将覆盖当前所有上述文件，<span style="color:#b8452a;">不可撤销</span>，建议在恢复前手动创建一份最新备份</p>
+        <p>&#9632; 备份文件以 ZIP 格式保存在 <code>backups/</code> 目录中，可手动复制到其他位置保管</p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "admin/base.html" %}
+{% set active = 'practice' %}
+{% block page_title %}编辑 — 实践活动{% endblock %}
+{% block content %}
+
+<form method="post" action="{{ url_for('admin_practice') }}">
+<div class="card">
+    <h3>实践地点</h3>
+    {% for loc in data.locations %}
+    <div style="background:#faf7f2;border-radius:8px;padding:20px;margin-bottom:16px;">
+        <h4 style="font-size:14px;letter-spacing:1px;margin-bottom:12px;color:#666;display:flex;align-items:center;justify-content:space-between;">
+            {{ loc.name }}（{{ loc.title }}）
+            <span>
+                {% if loc.page %}<a href="{{ url_for('admin_detail_editor', page_id=loc.id) }}" class="btn btn-secondary btn-sm" style="margin-right:6px;">编辑详情页</a>{% endif %}
+                {% if loc.id not in ['wannan','jingdezhen','wuzhen','qingdao'] %}<a href="{{ url_for('admin_practice_delete_location', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('确定删除 {{ loc.name }}？')">删除</a>{% endif %}
+            </span>
+        </h4>
+        <div class="form-row">
+            <div class="form-group"><label>地点名称</label><input name="loc_name_{{ loop.index0 }}" value="{{ loc.name }}"></div>
+            <div class="form-group"><label>标题</label><input name="loc_title_{{ loop.index0 }}" value="{{ loc.title }}"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>日期</label><input name="loc_date_{{ loop.index0 }}" value="{{ loc.date }}"></div>
+            <div class="form-group"><label>位置</label><input name="loc_location_{{ loop.index0 }}" value="{{ loc.location }}"></div>
+        </div>
+        <div class="form-group"><label>描述</label><textarea name="loc_desc_{{ loop.index0 }}" rows="3">{{ loc.desc }}</textarea></div>
+        <div class="form-group"><label>图片 <span style="font-weight:400;color:#999;">(推荐 800×500)</span></label>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <input name="loc_image_{{ loop.index0 }}" value="{{ loc.image }}" id="loc_img_{{ loop.index0 }}" style="flex:1;">
+                <input type="file" accept="image/*" onchange="uploadImg(this,'loc_img_{{ loop.index0 }}')" style="display:none" id="loc_file_{{ loop.index0 }}">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('loc_file_{{ loop.index0 }}').click()">选择图片</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_practice_add_location') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加实践地点</a>
+</div>
+
+<div class="card">
+    <h3>实践数据</h3>
+    <div class="form-row">
+    {% for i in range(6) %}
+    <div class="form-group"><label>{{ data.stats[i].label }}</label><input name="stat_num_{{ i }}" value="{{ data.stats[i].num }}"></div>
+    {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h3>调研方法</h3>
+    {% for i in range(3) %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div class="form-group"><label>方法名称</label><input name="method_title_{{ i }}" value="{{ data.methods[i].title }}"></div>
+        <div class="form-group"><label>描述</label><textarea name="method_desc_{{ i }}" rows="2">{{ data.methods[i].desc }}</textarea></div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h3>更多目的地</h3>
+    {% for s in data.spots %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <h4 style="font-size:14px;letter-spacing:1px;margin-bottom:12px;color:#666;display:flex;align-items:center;justify-content:space-between;">
+            {{ s.name }}
+            <a href="{{ url_for('admin_practice_delete_spot', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('确定删除 {{ s.name }}？')">删除</a>
+        </h4>
+        <div class="form-group"><label>名称</label><input name="spot_name_{{ loop.index0 }}" value="{{ s.name }}"></div>
+        <div class="form-group"><label>标题</label><input name="spot_title_{{ loop.index0 }}" value="{{ s.title }}"></div>
+        <div class="form-group"><label>描述</label><textarea name="spot_desc_{{ loop.index0 }}" rows="2">{{ s.desc }}</textarea></div>
+        <div class="form-group"><label>图片 <span style="font-weight:400;color:#999;">(推荐 600×400)</span></label><div style="display:flex;gap:8px;align-items:center;"><input name="spot_image_{{ loop.index0 }}" value="{{ s.image }}" id="spot_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'spot_img_{{ loop.index0 }}')" style="display:none" id="spot_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('spot_file_{{ loop.index0 }}').click()">选择图片</button></div></div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_practice_add_spot') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加目的地</a>
+</div>
+
+<div style="display:flex;gap:12px;margin-top:24px;">
+    <button type="submit" class="btn btn-primary">保存更改</button>
+</div>
+</form>
+
+{% endblock %}

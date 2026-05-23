@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% block title %}登录{% endblock %}
+{% block page_title %}登录{% endblock %}
+{% block content %}
+<div class="login-page">
+    <div class="login-box">
+        <div class="logo">
+            <div class="icon">行</div>
+            <h2>行者无疆实践团</h2>
+            <p>管理后台登录</p>
+        </div>
+        {% if error %}
+        <div class="msg error" style="margin-bottom:20px">{{ error }}</div>
+        {% endif %}
+        <form method="post">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" name="username" placeholder="请输入管理员用户名" required>
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" name="password" placeholder="请输入密码" required>
+            </div>
+            <button type="submit" class="btn btn-primary">登 录</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

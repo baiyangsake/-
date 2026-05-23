@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+{% set active = 'team' %}
+{% block page_title %}编辑 — 团队介绍{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('admin_team') }}">
+<div class="card">
+    <h3>团队宗旨</h3>
+    <div class="form-group"><label>团队描述</label><textarea name="description" rows="2">{{ data.description }}</textarea></div>
+    <div class="form-group"><label>团队口号</label><input name="motto" value="{{ data.motto }}"></div>
+    {% for i in range(3) %}
+    <div style="background:#faf7f2;border-radius:8px;padding:20px;margin-bottom:16px;">
+        <h4 style="font-size:14px;letter-spacing:1px;margin-bottom:12px;color:#666;">卡片 {{ i+1 }}</h4>
+        <div class="form-group"><label>标题</label><input name="card_title_{{ i }}" value="{{ data.cards[i].title }}"></div>
+        <div class="form-group"><label>副标题</label><input name="card_sub_{{ i }}" value="{{ data.cards[i].subtitle }}"></div>
+        <div class="form-group"><label>内容</label><textarea name="card_desc_{{ i }}" rows="3">{{ data.cards[i].content }}</textarea></div>
+        <div class="form-group"><label>图标图片 <span style="font-weight:400;color:#999;">(推荐 120×120 正方形)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="card_image_{{ i }}" value="{{ data.cards[i].get('image', '') }}" id="card_img_{{ i }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'card_img_{{ i }}')" style="display:none" id="card_file_{{ i }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('card_file_{{ i }}').click()">选择</button></div></div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h3>团队成员</h3>
+    {% for m in data.members %}
+    <div class="item-card">
+        <div class="info"><h4>{{ m.name }}</h4><p>{{ m.role }} · {{ m.major }}</p></div>
+        <div class="actions">
+            <a href="{{ url_for('admin_team_edit_member', idx=loop.index0) }}" class="btn btn-secondary btn-sm">编辑</a>
+            <a href="{{ url_for('admin_team_delete_member', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除 {{ m.name }}？')">删除</a>
+        </div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_team_add_member') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加成员</a>
+</div>
+
+<div class="card">
+    <h3>团队数据</h3>
+    <div class="form-row">
+    {% for i in range(6) %}
+    <div class="form-group">
+        <label>第 {{ i+1 }} 项 — 数值</label>
+        <input name="stat_num_{{ i }}" value="{{ data.stats[i].num }}">
+        <input name="stat_label_{{ i }}" value="{{ data.stats[i].label }}" placeholder="标签" style="margin-top:8px;">
+    </div>
+    {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h3>发展历程</h3>
+    {% for t in data.timeline %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div class="form-row">
+            <div class="form-group"><label>日期</label><input name="tl_date_{{ loop.index0 }}" value="{{ t.date }}"></div>
+            <div class="form-group"><label>标题</label><input name="tl_title_{{ loop.index0 }}" value="{{ t.title }}"></div>
+        </div>
+        <div class="form-group"><label>描述</label><textarea name="tl_desc_{{ loop.index0 }}" rows="2">{{ t.desc }}</textarea></div>
+        <div class="form-group"><label>图片 <span style="font-weight:400;color:#999;">(推荐 240×160)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="tl_image_{{ loop.index0 }}" value="{{ t.image }}" id="tl_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'tl_img_{{ loop.index0 }}')" style="display:none" id="tl_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('tl_file_{{ loop.index0 }}').click()">选择</button></div></div>
+        <a href="{{ url_for('admin_team_delete_timeline', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除此条目？')" style="margin-top:6px;display:inline-block;">删除</a>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_team_add_timeline') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加阶段</a>
+</div>
+
+<div style="display:flex;gap:12px;margin-top:24px;">
+    <button type="submit" class="btn btn-primary">保存更改</button>
+</div>
+</form>
+{% endblock %}

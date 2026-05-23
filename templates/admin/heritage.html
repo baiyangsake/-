@@ -1,0 +1,111 @@
+{% extends "admin/base.html" %}
+{% set active = 'heritage' %}
+{% block page_title %}编辑 — 非遗调研{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('admin_heritage') }}">
+<div class="card">
+    <h3>非遗类别</h3>
+    {% for c in data.categories %}
+    <div style="background:#faf7f2;border-radius:8px;padding:20px;margin-bottom:16px;">
+        <h4 style="font-size:14px;letter-spacing:1px;margin-bottom:12px;color:#666;display:flex;align-items:center;justify-content:space-between;">
+            {{ c.title }}
+            <a href="{{ url_for('admin_heritage_delete_category', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除 {{ c.title }}？')">删除</a>
+        </h4>
+        <div class="form-row">
+            <div class="form-group"><label>标题</label><input name="cat_title_{{ loop.index0 }}" value="{{ c.title }}"></div>
+            <div class="form-group"><label>英文标题</label><input name="cat_en_{{ loop.index0 }}" value="{{ c.en_title }}"></div>
+        </div>
+        <div class="form-group"><label>描述</label><textarea name="cat_desc_{{ loop.index0 }}" rows="3">{{ c.desc }}</textarea></div>
+        {% set ci = loop.index0 %}
+        {% set items_list = c['items'] if 'items' in c else [] %}
+        {% for j in range(items_list|length) %}
+        <div class="form-group"><label>项目 {{ j+1 }}</label><input name="cat_item_{{ ci }}_{{ j }}" value="{{ items_list[j] }}"></div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_heritage_add_category') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加类别</a>
+</div>
+
+<div class="card">
+    <h3>传承人语录</h3>
+    {% for q in data.quotes %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:13px;color:#666;">语录 {{ loop.index0+1 }}</strong>
+            <a href="{{ url_for('admin_heritage_delete_quote', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除该语录？')">删除</a>
+        </div>
+        <div class="form-group"><textarea name="quote_text_{{ loop.index0 }}" rows="2" placeholder="语录内容">{{ q.text }}</textarea></div>
+        <div class="form-row">
+            <div class="form-group"><label>作者</label><input name="quote_author_{{ loop.index0 }}" value="{{ q.author }}"></div>
+            <div class="form-group"><label>来源</label><input name="quote_from_{{ loop.index0 }}" value="{{ q.from }}"></div>
+        </div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_heritage_add_quote') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加语录</a>
+</div>
+
+<div class="card">
+    <h3>调研数据</h3>
+    <div class="form-row">
+    {% for i in range(6) %}
+    <div class="form-group"><label>{{ data.stats[i].label }}</label><input name="stat_num_{{ i }}" value="{{ data.stats[i].num }}"></div>
+    {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h3>更多非遗项目</h3>
+    {% for e in data.extra_items %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <h4 style="font-size:14px;letter-spacing:1px;margin-bottom:12px;color:#666;display:flex;align-items:center;justify-content:space-between;">
+            {{ e.title }}
+            <a href="{{ url_for('admin_heritage_delete_extra', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除 {{ e.title }}？')">删除</a>
+        </h4>
+        <div class="form-group"><label>标题</label><input name="extra_title_{{ loop.index0 }}" value="{{ e.title }}"></div>
+        <div class="form-group"><label>地点</label><input name="extra_loc_{{ loop.index0 }}" value="{{ e.location }}"></div>
+        <div class="form-group"><label>描述</label><textarea name="extra_desc_{{ loop.index0 }}" rows="2">{{ e.desc }}</textarea></div>
+        <div class="form-group"><label>图片 <span style="font-weight:400;color:#999;">(推荐 600×400)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="extra_image_{{ loop.index0 }}" value="{{ e.image }}" id="hi_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'hi_img_{{ loop.index0 }}')" style="display:none" id="hi_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('hi_file_{{ loop.index0 }}').click()">选择</button></div></div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_heritage_add_extra') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加项目</a>
+</div>
+
+<div class="card">
+    <h3>调研报告</h3>
+    {% for r in data.reports %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h4 style="font-size:14px;letter-spacing:1px;color:#666;">报告 {{ loop.index0 + 1 }}</h4>
+            <a href="{{ url_for('admin_heritage_delete_report', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除此报告？')">删除</a>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>报告ID</label><input name="rp_id_{{ loop.index0 }}" value="{{ r.id }}"></div>
+            <div class="form-group"><label>日期</label><input name="rp_date_{{ loop.index0 }}" value="{{ r.date }}"></div>
+        </div>
+        <div class="form-group"><label>标题</label><input name="rp_title_{{ loop.index0 }}" value="{{ r.title }}"></div>
+        <div class="form-group"><label>摘要</label><textarea name="rp_summary_{{ loop.index0 }}" rows="2">{{ r.summary }}</textarea></div>
+        <div class="form-group"><label>封面图片</label><div style="display:flex;gap:6px;align-items:center;"><input name="rp_cover_{{ loop.index0 }}" value="{{ r.cover }}" id="rp_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'rp_img_{{ loop.index0 }}')" style="display:none" id="rp_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('rp_file_{{ loop.index0 }}').click()">选择</button></div></div>
+        <div class="form-group"><label>PDF 报告文件 <span style="font-weight:400;color:#999;">(上传 PDF)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="rp_pdf_{{ loop.index0 }}" value="{{ r.get('pdf', '') }}" id="rp_pdf_{{ loop.index0 }}" style="flex:1;" placeholder="pdfs/文件名.pdf"><input type="file" accept=".pdf" onchange="uploadImg(this,'rp_pdf_{{ loop.index0 }}')" style="display:none" id="rp_pdf_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('rp_pdf_file_{{ loop.index0 }}').click()">选择 PDF</button></div></div>
+        {% set ri = loop.index0 %}
+        {% for s in (r.sections if r.sections else []) %}
+        {% set si = loop.index0 %}
+        <div class="form-group"><label>章节 {{ si + 1 }} — 标题</label><input name="rp_sec_title_{{ ri }}_{{ si }}" value="{{ s.heading }}" placeholder="如：调研背景"></div>
+        <div class="form-group"><label>章节 {{ si + 1 }} — 内容</label><textarea name="rp_sec_content_{{ ri }}_{{ si }}" rows="4">{{ s.content }}</textarea></div>
+        {% endfor %}
+        <div style="border-top:2px dashed var(--g);padding-top:14px;margin-top:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+                <label>完整详情页内容（HTML） <span style="font-weight:400;color:#999;">— 显示在完整报告页，不填则默认使用上方章节内容</span></label>
+                <textarea name="rp_full_{{ ri }}" rows="10" style="font-family:monospace;font-size:13px;">{{ r.get('full_content', '') }}</textarea>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+<a href="{{ url_for('admin_heritage_add_report') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加报告</a>
+</div>
+
+<div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+    <a href="{{ url_for('admin_edit_page', filename='templates/report_view.html') }}" class="btn btn-secondary btn-sm" target="_blank">&#9998; 编辑报告详情页模板</a>
+	    <button type="submit" class="btn btn-primary">保存更改</button>
+</div>
+</form>
+{% endblock %}

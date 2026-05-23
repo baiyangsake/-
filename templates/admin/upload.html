@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% set active = 'dashboard' %}
+{% block page_title %}上传图片{% endblock %}
+{% block content %}
+<div class="card">
+    <h3>上传图片到本地</h3>
+    <p style="font-size:13px;color:#999;margin-bottom:16px;">上传的图片将保存在 <code>images/</code> 文件夹中，上传后复制图片路径到对应输入框。</p>
+    {% if msg %}
+    <div class="msg">{{ msg }}</div>
+    {% endif %}
+    {% if uploaded_file %}
+    <div style="background:#faf7f2;border-radius:8px;padding:16px;margin-bottom:16px;">
+        <p style="font-size:14px;margin-bottom:8px;">文件已保存：<code style="background:#e5e0da;padding:2px 8px;border-radius:4px;">{{ uploaded_file }}</code></p>
+        <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('{{ uploaded_file }}');this.textContent='已复制'">复制路径</button>
+        <div style="margin-top:12px;max-width:300px;border-radius:8px;overflow:hidden;border:1px solid var(--g);">
+            <img src="/{{ uploaded_file }}" alt="" style="width:100%;display:block;">
+        </div>
+    </div>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>选择图片文件（jpg/png/gif/webp）</label>
+            <input type="file" name="file" accept="image/*" style="padding:10px;border:1px solid var(--g);border-radius:var(--rs);width:100%;background:var(--w);box-sizing:border-box;">
+        </div>
+        <button type="submit" class="btn btn-primary">上传</button>
+    </form>
+</div>
+{% endblock %}

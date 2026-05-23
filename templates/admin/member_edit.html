@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% set active = 'team' %}
+{% block page_title %}编辑团队成员{% endblock %}
+{% block content %}
+<form method="post">
+<div class="card">
+    <h3>{{ '添加' if is_new else '编辑' }}团队成员</h3>
+    <div class="form-group"><label>姓名</label><input name="name" value="{{ m.name }}"></div>
+    <div class="form-group"><label>职务</label><input name="role" value="{{ m.role }}"></div>
+    <div class="form-group"><label>专业/年级</label><input name="major" value="{{ m.major }}"></div>
+    <div class="form-group"><label>简介</label><textarea name="desc" rows="3">{{ m.desc }}</textarea></div>
+    <div class="form-group"><label>照片 <span style="font-weight:400;color:#999;">(推荐 200×200 正方形)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="photo" value="{{ m.get('photo', '') }}" id="m_photo" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'m_photo')" style="display:none" id="m_file"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('m_file').click()">选择</button></div></div>
+    <div style="display:flex;gap:12px;">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a href="{{ url_for('admin_team') }}" class="btn btn-secondary">取消</a>
+    </div>
+</div>
+</form>
+{% endblock %}

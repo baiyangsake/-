@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% set active = 'wechat' %}
+{% block page_title %}编辑 — 公众号文章{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('admin_wechat') }}">
+<div class="card">
+    <h3>公众号文章列表</h3>
+    {% for a in articles %}
+    <div style="background:#faf7f2;border-radius:8px;padding:20px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h4 style="font-size:14px;letter-spacing:1px;color:#666;">文章 {{ loop.index0 + 1 }}</h4>
+            <a href="{{ url_for('admin_wechat_delete', idx=loop.index0) }}" class="btn btn-danger btn-sm" onclick="return confirm('删除此文章？')">删除</a>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>标题</label><input name="art_title_{{ loop.index0 }}" value="{{ a.title }}"></div>
+            <div class="form-group"><label>日期</label><input name="art_date_{{ loop.index0 }}" value="{{ a.date }}"></div>
+        </div>
+        <div class="form-group"><label>摘要</label><textarea name="art_summary_{{ loop.index0 }}" rows="2">{{ a.summary }}</textarea></div>
+        <div class="form-row">
+            <div class="form-group"><label>文章链接</label><input name="art_url_{{ loop.index0 }}" value="{{ a.url }}" placeholder="https://mp.weixin.qq.com/s/..."></div>
+            <div class="form-group"><label>封面图片 <span style="font-weight:400;color:#999;">(推荐 600×400)</span></label><div style="display:flex;gap:6px;align-items:center;"><input name="art_image_{{ loop.index0 }}" value="{{ a.image }}" id="wc_img_{{ loop.index0 }}" style="flex:1;"><input type="file" accept="image/*" onchange="uploadImg(this,'wc_img_{{ loop.index0 }}')" style="display:none" id="wc_file_{{ loop.index0 }}"><button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('wc_file_{{ loop.index0 }}').click()">选择</button></div></div>
+        </div>
+    </div>
+    {% endfor %}
+    <a href="{{ url_for('admin_wechat_add') }}" class="btn btn-secondary btn-sm" style="margin-top:8px;">+ 添加文章</a>
+</div>
+<div style="display:flex;gap:12px;margin-top:24px;">
+    <button type="submit" class="btn btn-primary">保存更改</button>
+</div>
+</form>
+{% endblock %}
